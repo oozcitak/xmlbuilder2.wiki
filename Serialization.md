@@ -119,10 +119,7 @@ new Map([
       ] ]
     ]) ],
     [ "hangar", new Map([
-      [ "aircraft", [
-        new Map([['#', 'F-14 Tomcat']]),
-        new Map([['#', 'MiG-28']])
-      ] ]
+      [ "aircraft", [ 'F-14 Tomcat', 'MiG-28' ] ]
     ]) ]
   ]) ]
 ])
