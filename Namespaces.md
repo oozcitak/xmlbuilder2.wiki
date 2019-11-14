@@ -1,0 +1,75 @@
+# Namespaces
+Below examples are adopted from [Martin Honnen's blog](https://blogs.msmvps.com/martin-honnen/2009/04/13/creating-xml-with-namespaces-with-javascript-and-the-w3c-dom/).
+
+## Default Namespace
+A default namespace declaration attribute can be specified as follows:
+```js
+const ns1 = 'http://example.com/ns1';
+
+const doc = document()
+  .ele(ns1, 'root')
+    .ele('foo').txt('bar').doc();
+
+const xmlString = doc.end({ headless: true });
+console.log(xmlString);
+```
+which would result in the following:
+```xml
+<root xmlns="http://example.com/ns1"><foo>bar</foo></root>
+```
+## Namespace Declaration Attribute
+A namespace declaration attribute can be specified as follows:
+```js
+const ns1 = 'http://example.com/ns1'
+const xsi = 'http://www.w3.org/2001/XMLSchema-instance'
+
+const doc = document().ele(ns1, 'root', {
+  "xmlns:xsi": xsi,
+  "xsi:schemaLocation": "http://example.com/n1 schema.xsd" })
+  .ele('foo').txt('bar').doc()
+
+const xmlString = doc.end({ headless: true, prettyPrint: true });
+console.log(xmlString);
+```
+which would result in the following:
+```xml
+<root xmlns="http://example.com/ns1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://example.com/n1 schema.xsd">
+ <foo>bar</foo>
+</root>
+```
+## Element with Namespace
+An element with a namespace declaration can be specified as follows:
+```js
+const svgNs = 'http://www.w3.org/2000/svg'
+const xlinkNs = 'http://www.w3.org/1999/xlink'
+
+const doc = document()
+  .ele(svgNs, 'svg', { "xmlns:xlink": xlinkNs })
+  .ele('script', { type: "text/ecmascript", "xlink:href": "foo.js" })
+  .doc()
+
+const xmlString = doc.end({ headless: true, prettyPrint: true });
+console.log(xmlString);
+```
+which would result in the following:
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <script type="text/ecmascript" xlink:href="foo.js"/>
+</svg>
+```
+## Attribute with Namespace
+An attribute with a namespace declaration can be specified as follows:
+```js
+const ns1 = 'http://example.com/ns1'
+const doc = document()
+  .ele('root').att(ns1, 'att', 'val').doc()
+
+const xmlString = doc.end({ headless: true, prettyPrint: true });
+console.log(xmlString);
+```
+which would result in the following:
+```xml
+<root xmlns:ns1="http://example.com/ns1" ns1:att="val"/>
+```
