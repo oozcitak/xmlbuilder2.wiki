@@ -1,5 +1,5 @@
 # Parsing
-`xmlbuilder2` XML document trees by parsing a number of different formats. Parsers are transparently used by the `document` and `fragment` functions exported by the module.
+`xmlbuilder2` can create an XML document by parsing a number of different formats. Parsers are transparently used by the `document` and `fragment` functions exported by the module.
 
 ## JS Objects
 
