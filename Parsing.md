@@ -21,6 +21,7 @@ const obj = {
   }
 }
 
+import { document } from 'xmlbuilder2';
 const doc = document(obj);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
@@ -60,6 +61,7 @@ const serializedXML = `
 </topgun>
 `;
 
+import { document } from 'xmlbuilder2';
 const doc = document(serializedXML);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
@@ -86,6 +88,7 @@ const jsonString = `{
   }
 }`
 
+import { document } from 'xmlbuilder2';
 const doc = document(jsonString);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
@@ -114,6 +117,7 @@ topgun.set("hangar", hangar);
 const obj = new Map();
 obj.set("topgun", topgun);
 
+import { document } from 'xmlbuilder2';
 const doc = document(obj);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
