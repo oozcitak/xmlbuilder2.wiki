@@ -61,7 +61,6 @@ becomes:
 ```xml
 <monologue>Talk to me Goose!Talk to me...</monologue>
 ````
-   * 
 _Note:_ `"#"` also allows mixed content. Example:
 ```js
 obj = { monologue: {
