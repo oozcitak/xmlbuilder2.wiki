@@ -1,8 +1,9 @@
 # Serialization
 
-`xmlbuilder2` can serialize an XML document into a number of different formats by using the `end` function. Assuming you have created an XML document matching the following document representation:
+`xmlbuilder2` can serialize an XML document into a number of different formats by using the `end` function. Examples on this page work on the XML document representation below stored in the variable `doc`:
 
-```xml
+```js
+const xmlStr = `
 <?xml version="1.0"?>
 <topgun>
   <pilots>
@@ -14,11 +15,14 @@
     <aircraft>F-14 Tomcat</aircraft>
     <aircraft>MiG-28</aircraft>
   </hangar>
-</topgun>
+</topgun>`;
+
+import { document } from 'xmlbuilder2';
+const doc = $$.document(xmlStr);
 ```
 
 ## JS Objects
-The above document representation stored in a variable called `doc` can be serialized into a JS object by calling:
+The above document representation stored in the variable `doc` can be serialized into a JS object by calling the `end` function with the `format` argument set to `"object"`:
 ```js
 const obj = doc.end({ format: "object" });
 ```
@@ -43,7 +47,7 @@ which will result in the following JS object:
 }
 ```
 ## XML String
-Similarly, the document can be serialized into an XML string by setting the `format` to `text`:
+Similarly, the document can be serialized into an XML string by setting the `format` to `"text"`:
 ```js
 const serializedXML = doc.end({ format: "text", prettyPrint: true });
 ```
@@ -62,10 +66,10 @@ which will result in the following string:
   </hangar>
 </topgun>
 ```
-Here `prettyPrint` is an optional argument which indents the output string according to the depth of the XML tree. See the end of this page for different pretty printing settings.
+Here `prettyPrint` is an optional argument which indents the output string according to the depth of the XML tree. See the end of this page for different pretty printing settings. Also note that `"text"` is the default serialization format, hence can be omitted in this case.
 
 ## JSON
-The document can also be serialized into a JSON string by setting the `format` to `json`:
+The document can also be serialized into a JSON string by setting the `format` to `"json"`:
 ```js
 const jsonString = doc.end({ format: "json", prettyPrint: true });
 ```
@@ -103,7 +107,7 @@ which will result in the following string:
 ```
 
 ## Map
-This format is similar to JS object, however ES6 maps are used. The `format` argument is `map`:
+This format is similar to JS object, however ES6 maps are used. The `format` argument is `"map"`:
 ```js
 const obj = doc.end({ format: "map" });
 ```
