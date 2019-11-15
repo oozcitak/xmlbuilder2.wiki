@@ -1,1 +1,2 @@
-Welcome to the xmlbuilder2 wiki!
+# Initialization
+`xmlbuilder2` exports two functions each accepting a parameters object for customizing its behavior. These parameters are explained below.
