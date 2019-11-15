@@ -18,7 +18,7 @@ const xmlStr = `
 </topgun>`;
 
 import { document } from 'xmlbuilder2';
-const doc = $$.document(xmlStr);
+const doc = document(xmlStr);
 ```
 
 ## JS Objects
