@@ -1,2 +1,47 @@
+# Introduction
+`xmlbuilder2` is a mixin over a full [DOM implementation](https://github.com/oozcitak/dom) which adds chainable functions so that complex XML documents can be created easily. Since an XML document is a tree of nodes, function chaining naturally follows the structure of the document resulting in more readable source code. For example, the following XML document:
+```xml
+<?xml version="1.0"?>
+<root att="val">
+  <foo/>
+    <bar>foobar</bar>
+  </foo>
+  <baz/>
+</root>
+```
+can be created with:
+```js
+import { document } from 'xmlbuilder2';
+
+const doc = document({ version: "1.0" })
+.ele("root", { att: "val" })
+  .ele("foo")
+    .ele("bar").txt("foobar").up()
+  .up()
+  .ele("baz")
+.doc()
+
+console.log(doc.end({ prettyPrint: true }));
+```
+A nested JS object can also be thought of as a tree (although with the restriction that its keys should be unique) so `xmlbuilder2` also supports converting to/from JS objects into XML documents. The same example with JS objects becomes:
+```js
+import { document } from 'xmlbuilder2';
+
+const doc = document({ version: "1.0" }, {
+  root: {
+    "@att": "val",
+    "foo": {
+      "bar": "foobar"
+    },
+    "baz": {}
+  }
+});
+
+console.log(doc.end({ prettyPrint: true }));
+```
+
 # Initialization
-`xmlbuilder2` exports two functions each accepting a parameters object for customizing its behavior. These parameters are explained below.
+`xmlbuilder2` exports two functions each accepting a parameters object for customizing its behavior. These parameters are explained in [this wiki page](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Options).
+
+## Creating an XML Document
+A blank XML document can be created with the `document` export function.
