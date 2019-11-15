@@ -16,10 +16,7 @@ const obj = {
       ]
     },
     hangar: {
-      aircraft: [
-        { '#': 'F-14 Tomcat' },
-        { '#': 'MiG-28' }
-      ]
+      aircraft: [ 'F-14 Tomcat', 'MiG-28' ]
     }
   }
 }
@@ -84,10 +81,7 @@ const jsonString = `{
       ]
     },
     "hangar": {
-      "aircraft": [
-        { "#": "F-14 Tomcat" },
-        { "#": "MiG-28" }
-      ]
+      "aircraft": [ "F-14 Tomcat", "MiG-28" ]
     }
   }
 }`
@@ -111,10 +105,7 @@ pilots.set("pilot", [
 ]);
 
 const hangar = new Map();
-hangar.set("aircraft", [
-  new Map([['#', 'F-14 Tomcat']]),
-  new Map([['#', 'MiG-28']])
-]);
+hangar.set("aircraft", ['F-14 Tomcat', 'MiG-28']);
 
 const topgun = new Map();
 topgun.set("pilots", pilots);
