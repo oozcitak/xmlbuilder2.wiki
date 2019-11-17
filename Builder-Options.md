@@ -50,14 +50,21 @@ becomes:
 ```xml
 <monologue>Talk to me Goose!</monologue>
 ````
-_Note:_ Since JS objects cannot contain duplicate keys, multiple text nodes can be created by adding some unique text after each object key. For example: 
+_Note:_ Since JS objects cannot contain duplicate keys, multiple text nodes can be created by adding some unique text after each object key or grouping node contents in an array. For example: 
 ```js
-obj = { monologue: {
+obj1 = { monologue: {
   '#1': 'Talk to me Goose!',
   '#2': 'Talk to me...'
 } }
+obj2 = { monologue: {
+  '#': [
+    'Talk to me Goose!',
+    'Talk to me...'
+  ]
+} }
+
 ```
-becomes:
+both become:
 ```xml
 <monologue>Talk to me Goose!Talk to me...</monologue>
 ````
@@ -76,7 +83,19 @@ becomes:
   <cut>dog tag shot</cut>
   Talk to me...
 </monologue>
-````
+```
+
+Since ‘xmlbuilder2’ expands arrays the same example can be written as:
+```js
+obj = { monologue: {
+  '#': [
+    'Talk to me Goose!',
+    { 'cut': 'dog tag shot' },
+    'Talk to me...'
+  ]
+} }
+´´´
+
 * `cdata` - When prepended to a JS object key, converts its value to a CDATA section node. Defaults to `"$"`. For example:
 ```js
 obj = { 
