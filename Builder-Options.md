@@ -94,7 +94,7 @@ obj = { monologue: {
     'Talk to me...'
   ]
 } }
-´´´
+```
 
 * `cdata` - When prepended to a JS object key, converts its value to a CDATA section node. Defaults to `"$"`. For example:
 ```js
