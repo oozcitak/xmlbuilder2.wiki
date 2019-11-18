@@ -1,6 +1,9 @@
 **Configuration**
+
 * [set](#set)
+
 **Node Creation**
+
 * [att](#att)
 * [com](#com)
 * [dat](#dat)
@@ -13,7 +16,9 @@
 * [remove](#remove)
 * [removeAtt](#removeatt)
 * [txt](#txt)
+
 **Traversal**
+
 * [first](#first)
 * [last](#last)
 * [next](#next)
@@ -24,7 +29,9 @@
 * [traverseChildren](#traversechildren)
 * [traverseDescendants](#traversedescendants)
 * [up](#up)
+
 **Conversion**
+
 * [end](#end)
 * [import](#import)
 * [toObject](#toobject)
