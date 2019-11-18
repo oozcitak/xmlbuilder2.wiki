@@ -1,4 +1,3 @@
-# Introduction
 `xmlbuilder2` is a mixin over a full [DOM implementation](https://github.com/oozcitak/dom) which adds chainable functions so that complex XML documents can be created easily. Since an XML document is a tree of nodes, function chaining naturally follows the structure of the document resulting in more readable source code. For example, the following XML document:
 ```xml
 <?xml version="1.0"?>
