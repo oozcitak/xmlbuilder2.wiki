@@ -1,4 +1,4 @@
-# Function Exported by the Module
+# Functions Exported by the Module
 There are two functions exported by `xmlbuilder2` which are typically imported with:
 ```js
 import { document, fragment } from 'xmlbuilder2';
