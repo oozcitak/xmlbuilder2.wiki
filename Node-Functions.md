@@ -400,8 +400,6 @@ console.log(root.end({ prettyPrint: true }));
 
 ## Traversal
 
-___
-
 ###  doc
 
 Returns the document node. `root` can be called from anywhere in the document.
