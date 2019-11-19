@@ -577,8 +577,6 @@ in the wiki for the settings object used by these functions.
 _Note:_ The `end` functions converts the **entire** XML document into string, 
 where `toString` and `toObject` functions convert only the node they are called with.
 
-___
-
 ###  end
 
 Converts the entire XML document into its string or object representation. `end`
