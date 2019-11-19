@@ -402,7 +402,7 @@ console.log(root.end({ prettyPrint: true }));
 
 ###  doc
 
-Returns the document node. `root` can be called from anywhere in the document.
+Returns the document node. `doc` can be called from anywhere in the document.
 
 ▸ **doc**()
 
