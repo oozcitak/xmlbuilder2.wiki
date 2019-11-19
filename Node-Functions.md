@@ -569,15 +569,23 @@ const root = child.up();
 
 ## Conversion
 
+Following functions can be used to convert an XML document into a string or an
+object. Please see
+[serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings)
+in the wiki for the settings object used by these functions.
+
+_Note:_ The `end` functions converts the **entire** XML document into string, 
+where `toString` and `toObject` functions convert only the node they are called with.
+
 ___
 
 ###  end
 
-Converts the entire XML document into its string or object representation.
+Converts the entire XML document into its string or object representation. `end`
+can be called from anywhere in the document.
 
 ▸ **end**(`writerOptions?`: object)
 
-Also see [serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings).
 ___
 
 ###  toObject
@@ -586,8 +594,6 @@ Converts the node into its object representation.
 
 ▸ **toObject**(`writerOptions?`: object)
 
-Also see [serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings).
-
 ___
 
 ###  toString
@@ -595,5 +601,3 @@ ___
 Converts the node into its string representation.
 
 ▸ **toString**(`writerOptions?`: object)
-
-Also see [serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings).
