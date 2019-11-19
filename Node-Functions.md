@@ -199,7 +199,7 @@ Name | Type | Description |
 ```js
 import { document } from "xmlbuilder2";
 
-const child = document().ele("root").ele("child", "http://example.com/ns1", {
+const child = document().ele("root").ele("http://example.com/ns1", "child", {
   "att": "val"
 });
 console.log(child.end({ prettyPrint: true }));
