@@ -16,7 +16,7 @@ ___
   * [com](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#com)
   * [dat](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#dat)
   * [dec](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#dec)
-  * [dtd](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#tdt)
+  * [dtd](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#dtd)
   * [ele](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#ele)
   * [import](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#import)
   * [ins](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#ins)
