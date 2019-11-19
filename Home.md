@@ -40,5 +40,3 @@ const doc = document({ version: "1.0" }, {
 
 console.log(doc.end({ prettyPrint: true }));
 ```
-
-See the [function reference](https://github.com/oozcitak/xmlbuilder2/wiki/Function-Reference) for the list of functions defined `xmlbuilder2`.
