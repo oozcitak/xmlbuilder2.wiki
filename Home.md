@@ -40,3 +40,17 @@ const doc = document({ version: "1.0" }, {
 
 console.log(doc.end({ prettyPrint: true }));
 ```
+
+`xmlbuilder2` can also parse and serialize XML documents in different formats. For example:
+```js
+import { document } from 'xmlbuilder2';
+
+const xmlStr = '<root att="val"><foo/><bar>foobar</bar></foo></root>';
+
+const doc = document(xmlStr);
+// append a "baz" element to the root node of the document
+doc.root().ele("baz");
+
+console.log(doc.end({ prettyPrint: true }));
+```
+which would result in the XML document at the top of this page. See [parsing](https://github.com/oozcitak/xmlbuilder2/wiki/Parsing) and [serialization](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization) pages in the wiki.
