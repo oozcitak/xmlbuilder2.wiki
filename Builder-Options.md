@@ -120,13 +120,3 @@ becomes:
 <!--Fictional; MiGs use odd numbers for fighters.-->
 <aircraft>MiG-28</aircraft>
 ```
-* `raw` - When prepended to a JS object key, converts its value to a raw text node. Defaults to `"&"`. Character validation does not apply to raw text nodes.
-For example:
-```js
-obj = { node: { '&': '<&>' } }
-```
-becomes:
-```xml
-<node><&></node>
-```
-_Note:_ Using raw nodes can potentially result in invalid XML documents.
