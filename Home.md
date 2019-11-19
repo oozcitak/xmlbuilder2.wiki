@@ -24,6 +24,8 @@ console.log(doc.end({ prettyPrint: true }));
 ```
 `document` function is exported by the module, and it creates and returns a blank XML document node, `ele` function creates and returns an element node and `up` function returns its parent element node. You can think of `up` as the closing tag of its element node. `doc` function returns the document node of the XML document. Finally, the `end` function converts the XML document into its string representation. `end` can convert into other formats as explained [here](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization).
 
+___
+
 A nested JS object can also be thought of as a tree (although with the restriction that its keys should be unique) so `xmlbuilder2` also supports converting to/from JS objects into XML documents. The same example with JS objects becomes:
 ```js
 import { document } from 'xmlbuilder2';
@@ -40,6 +42,7 @@ const doc = document({ version: "1.0" }, {
 
 console.log(doc.end({ prettyPrint: true }));
 ```
+___
 
 `xmlbuilder2` can also parse and serialize XML documents in different formats. For example:
 ```js
