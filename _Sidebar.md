@@ -7,6 +7,7 @@
   * [Parsing](https://github.com/oozcitak/xmlbuilder2/wiki/Parsing)
   * [Serialization](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization)
   * [Typescript Interfaces](https://github.com/oozcitak/xmlbuilder2/wiki/Typescript-Interfaces)
+  * [Using with External Libraries](https://github.com/oozcitak/xmlbuilder2/wiki/Using-with-External-Libraries)
 
 **API**
   * [document](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#document)
