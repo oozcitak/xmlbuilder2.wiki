@@ -26,7 +26,4 @@ const node = select("//*[local-name(.)='title' and namespace-uri(.)='myns']", do
 console.log(node[0].namespaceURI); // "myns"
 ```
 
-### XSD Validation
-
-Using [`libxml-xsd`](https://github.com/albanm/node-libxml-xsd) for schema validation:
 
