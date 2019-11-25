@@ -5,6 +5,8 @@
 JS objects are expanded by creating child element nodes from object keys.
 
 ```js
+const { document } = require('xmlbuilder2');
+
 const obj = {
   topgun: {
     pilots: {
@@ -20,7 +22,6 @@ const obj = {
   }
 }
 
-import { document } from 'xmlbuilder2';
 const doc = document(obj);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
@@ -47,6 +48,8 @@ will result in:
 Strings containing the serialization of an XML document is parsed into an XML tree.
 
 ```js
+const { document } = require('xmlbuilder2');
+
 const serializedXML = `
 <topgun>
   <pilots>
@@ -61,7 +64,6 @@ const serializedXML = `
 </topgun>
 `;
 
-import { document } from 'xmlbuilder2';
 const doc = document(serializedXML);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
@@ -73,6 +75,8 @@ This will result in the same XML document given above.
 JSON strings representing the XML document tree are expanded by creating child element nodes from object keys.
 
 ```js
+const { document } = require('xmlbuilder2');
+
 const jsonString = `{
   "topgun": {
     "pilots": {
@@ -88,7 +92,6 @@ const jsonString = `{
   }
 }`
 
-import { document } from 'xmlbuilder2';
 const doc = document(jsonString);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
@@ -100,6 +103,8 @@ This will result in the same XML document given above.
 In addition to plain JS objects, ES6 maps are also converted into XML nodes.
 
 ```js
+const { document } = require('xmlbuilder2');
+
 const pilots = new Map();
 pilots.set("pilot", [
   new Map([['@callsign', 'Iceman'], ['@rank', 'Lieutenant'], ['#', 'Tom Kazansky']]),
@@ -117,7 +122,6 @@ topgun.set("hangar", hangar);
 const obj = new Map();
 obj.set("topgun", topgun);
 
-import { document } from 'xmlbuilder2';
 const doc = document(obj);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
