@@ -26,7 +26,7 @@ console.log(doc.end({ prettyPrint: true }));
 
 ___
 
-A nested JS object can also be thought of as a tree (although with the restriction that its keys should be unique) so `xmlbuilder2` also supports converting to/from JS objects into XML documents. The same example with JS objects becomes:
+A nested JS object can also be thought of as a tree (although with the restriction that its keys should be unique) so `xmlbuilder2` also supports converting to/from JS objects into XML nodes. The same example with JS objects becomes:
 ```js
 const { document } = require('xmlbuilder2');
 
