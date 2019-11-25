@@ -1,6 +1,8 @@
 `xmlbuilder2` can serialize an XML document into a number of different formats by using the `end` function. Examples on this page work on the XML document representation below stored in the variable `doc`:
 
 ```js
+const { document } = require('xmlbuilder2');
+
 const xmlString = `
 <?xml version="1.0"?>
 <topgun>
@@ -15,7 +17,6 @@ const xmlString = `
   </hangar>
 </topgun>`;
 
-import { document } from 'xmlbuilder2';
 const doc = document(xmlString);
 ```
 
