@@ -17,7 +17,7 @@ Name | Type | Description |
 `value` | string | attribute value  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").att("http://example.com/ns1", "att", "val");
 console.log(root.end({ prettyPrint: true }));
@@ -35,7 +35,7 @@ Name | Type | Description |
 `value` | string | attribute value  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").att("att", "val");
 console.log(root.end({ prettyPrint: true }));
@@ -52,7 +52,7 @@ Name | Type | Description |
 `obj` | object | a JS object containing element attributes and values  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").att({ "att1": "val1", "att2": "val2" });
 console.log(root.end({ prettyPrint: true }));
@@ -76,7 +76,7 @@ Name | Type | Description |
 `content` | string | node content  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").com("val");
 console.log(root.end({ prettyPrint: true }));
@@ -102,7 +102,7 @@ Name | Type | Description |
 `content` | string | node content  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").dat("val");
 console.log(root.end({ prettyPrint: true }));
@@ -133,7 +133,7 @@ Name | Type | Description |
 `standalone?` | undefined &#124; false &#124; true | standalone document declaration |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").dec({ "encoding": "UTF-8", standalone: true });
 console.log(root.end({ prettyPrint: true }));
@@ -164,7 +164,7 @@ Name | Type | Description |
 
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("HTML").dtd({ 
   pubID: "-//W3C//DTD HTML 4.01//EN",
@@ -197,7 +197,7 @@ Name | Type | Description |
 
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const child = document().ele("root").ele("http://example.com/ns1", "child", {
   "att": "val"
@@ -219,7 +219,7 @@ Name | Type | Description |
 `attributes?` | object | a JS object with element attributes  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const child = document().ele("root").ele("child", { "att": "val" });
 console.log(child.end({ prettyPrint: true }));
@@ -238,7 +238,7 @@ Name | Type | Description |
 `obj` | object | a JS object representing nodes to insert  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const baz = document().ele("root").ele({
   foo: {
@@ -310,7 +310,7 @@ Name | Type | Description |
 `content?` | undefined &#124; string | node content  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").ins('bar', 'version="13.0"');
 console.log(root.end({ prettyPrint: true }));
@@ -330,7 +330,7 @@ Removes this node from the XML document and returns the parent element node.
 ▸ **remove**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").ele("foo").remove();
 console.log(root.end({ prettyPrint: true }));
@@ -354,7 +354,7 @@ Name | Type | Description |
 `name` | string &#124; string[] | attribute name or an array with attribute names |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root")
   .att({ "att1": "val1", "att2": "val2", "att3": "val3" })
@@ -387,7 +387,7 @@ Name | Type | Description |
 `content` | string | node content  |
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root").txt("val");
 console.log(root.end({ prettyPrint: true }));
@@ -407,7 +407,7 @@ Returns the document node. `doc` can be called from anywhere in the document.
 ▸ **doc**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root");
 const doc = root.doc();
@@ -423,7 +423,7 @@ Returns the first child node.
 ▸ **first**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root")
   .ele("node1").up()
@@ -439,7 +439,7 @@ Returns the last child node.
 ▸ **last**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root")
   .ele("node1").up()
@@ -456,7 +456,7 @@ Returns the next sibling node.
 ▸ **next**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root")
   .ele("node1").up()
@@ -474,7 +474,7 @@ Returns the previous sibling node.
 ▸ **prev**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const root = document().ele("root")
   .ele("node1").up()
@@ -493,7 +493,7 @@ the XML document. `root` can be called from anywhere in the document.
 ▸ **root**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const grandChild = document().ele("root").ele("child").ele("grandchild");
 const root = grandchild.root();
@@ -558,7 +558,7 @@ Returns the parent element node.
 ▸ **up**()
 
 ```js
-import { document } from "xmlbuilder2";
+const { document } = require('xmlbuilder2');
 
 const grandChild = document().ele("root").ele("child").ele("grandchild");
 const child = grandchild.up();
