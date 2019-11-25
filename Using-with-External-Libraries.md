@@ -5,8 +5,8 @@ Since `xmlbuilder2` implements the DOM specification, it should be readily usabl
 For example, by using the [`xpath`](https://github.com/goto100/xpath) module:
 
 ```js
-import { document } from "xmlbuilder2";
-import { select } from "xpath";
+const { document } = require('xmlbuilder2');
+const { select } = require('xpath');
 
 const doc = document("<book><title>The Book</title></book>");
 const nodes = select("//title", doc);
@@ -15,10 +15,11 @@ console.log(nodes[0].localName); // "title"
 console.log(nodes[0].firstChild.data); // "The Book"
 console.log(nodes[0].toString()); // "<title>The Book</title>"
 ```
-namespaces are supported:
+
+Namespaces are supported:
 ```js
-import { document } from "xmlbuilder2";
-import { select } from "xpath";
+const { document } = require('xmlbuilder2');
+const { select } = require('xpath');
 
 const doc = document("<book><title xmlns='myns'>Harry Potter</title></book>")
 const node = select("//*[local-name(.)='title' and namespace-uri(.)='myns']", doc)
