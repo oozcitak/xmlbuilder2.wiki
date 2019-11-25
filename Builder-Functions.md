@@ -41,7 +41,7 @@ console.log(root.end({ prettyPrint: true }));
 `document` also accepts an optional argument defining an XML document to be parsed as detailed in [this wiki page](https://github.com/oozcitak/xmlbuilder2/wiki/Parsing).
 
 ```js
-import { document } from "xmlbuilder";
+const { document } = require('xmlbuilder2');
 
 const doc = document('<root><foo><bar>foobar</bar></foo></root>');
 console.log(root.end({ prettyPrint: true }));
