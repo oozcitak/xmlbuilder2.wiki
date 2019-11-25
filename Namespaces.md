@@ -3,8 +3,9 @@ Below examples are adopted from [Martin Honnen's blog](https://blogs.msmvps.com/
 # Default Namespace
 A default namespace declaration attribute can be specified as follows:
 ```js
-const ns1 = 'http://example.com/ns1';
+const { document } = require('xmlbuilder2');
 
+const ns1 = 'http://example.com/ns1';
 const doc = document()
   .ele(ns1, 'root')
     .ele('foo').txt('bar').doc();
@@ -19,6 +20,8 @@ which would result in the following:
 # Namespace Declaration Attribute
 A namespace declaration attribute can be specified as follows:
 ```js
+const { document } = require('xmlbuilder2');
+
 const ns1 = 'http://example.com/ns1'
 const xsi = 'http://www.w3.org/2001/XMLSchema-instance'
 
@@ -41,6 +44,8 @@ which would result in the following:
 # Element with Namespace
 An element with a namespace declaration can be specified as follows:
 ```js
+const { document } = require('xmlbuilder2');
+
 const svgNs = 'http://www.w3.org/2000/svg'
 const xlinkNs = 'http://www.w3.org/1999/xlink'
 
@@ -61,6 +66,8 @@ which would result in the following:
 # Attribute with Namespace
 An attribute with a namespace declaration can be specified as follows:
 ```js
+const { document } = require('xmlbuilder2');
+
 const ns1 = 'http://example.com/ns1'
 const doc = document()
   .ele('root').att(ns1, 'att', 'val').doc()
