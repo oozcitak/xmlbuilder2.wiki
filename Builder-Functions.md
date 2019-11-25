@@ -1,6 +1,6 @@
 There are two functions exported by `xmlbuilder2` which are typically imported with:
 ```js
-import { document, fragment } from 'xmlbuilder2';
+const { document, fragment } = require('xmlbuilder2');
 ```
 
 ### document
@@ -17,7 +17,7 @@ Name | Type | Description |
 
 
 ```js
-import { document } from "xmlbuilder";
+const { document } = require('xmlbuilder2');
 
 const doc = document();
 console.log(root.end({ prettyPrint: true }));
@@ -29,7 +29,7 @@ console.log(root.end({ prettyPrint: true }));
 `document` accepts an optional parameters object for customizing its behavior. These parameters are explained in [this wiki page](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Options).
 
 ```js
-import { document } from "xmlbuilder";
+const { document } = require('xmlbuilder2');
 
 const doc = document({ version: "1.1" });
 console.log(root.end({ prettyPrint: true }));
@@ -55,7 +55,7 @@ console.log(root.end({ prettyPrint: true }));
 </root>
 ```
 ```js
-import { document } from "xmlbuilder";
+const { document } = require('xmlbuilder2');
 
 const doc = document({ version: "1.1" }, '<ሥር><ኤለመንት/></ሥር>');
 console.log(root.end({ prettyPrint: true }));
