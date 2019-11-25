@@ -10,7 +10,7 @@
 ```
 can be created with:
 ```js
-import { document } from 'xmlbuilder2';
+const { document } = require('xmlbuilder2');
 
 const doc = document({ version: "1.0" })
 .ele("root", { att: "val" })
@@ -28,7 +28,7 @@ ___
 
 A nested JS object can also be thought of as a tree (although with the restriction that its keys should be unique) so `xmlbuilder2` also supports converting to/from JS objects into XML documents. The same example with JS objects becomes:
 ```js
-import { document } from 'xmlbuilder2';
+const { document } = require('xmlbuilder2');
 
 const doc = document({ version: "1.0" }, {
   root: {
@@ -46,7 +46,7 @@ ___
 
 `xmlbuilder2` can also parse and serialize XML documents in different formats. For example:
 ```js
-import { document } from 'xmlbuilder2';
+const { document } = require('xmlbuilder2');
 
 const xmlStr = '<root att="val"><foo/><bar>foobar</bar></foo></root>';
 
