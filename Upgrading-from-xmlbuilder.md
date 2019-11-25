@@ -1,9 +1,9 @@
 ## Implementation Changes
 
-Please note the following changes if you are upgrading from [xmlbuilder-js](https://github.com/oozcitak/xmlbuilder-js).
+Please note the following changes if you are upgrading from [xmlbuilder](https://github.com/oozcitak/xmlbuilder-js).
 
 ### `create` and `begin` functions are replaced by `document`
-`xmlbuilder-js` exports two functions for creating a new XML document: `create` and `begin`. `create` creates a document with a root element node and returns this node and `begin` creates and returns an empty XML document. In `xmlbuilder2` there is a single `document` function which creates an empty XML document and returns the document node.
+`xmlbuilder` exports two functions for creating a new XML document: `create` and `begin`. `create` creates a document with a root element node and returns this node and `begin` creates and returns an empty XML document. In `xmlbuilder2` there is a single `document` function which creates an empty XML document and returns the document node.
 
 ```js
 const xmlbuilder = require("xmlbuilder");
@@ -15,10 +15,10 @@ const root = document().ele("root");
 ```
 
 ### `begin` with callback is removed
-`xmlbuilder-js` can create an XML document in chunks by passing a callback function to its `begin` function. This functionality does not exist in `xmlbuilder2`.
+`xmlbuilder` can create an XML document in chunks by passing a callback function to its `begin` function. This functionality does not exist in `xmlbuilder2`.
 
 ### `ele` function does not accept a string argument for a default text node
-In `xmlbuilder-js` the `ele` function can create a default text node if a string is passed as its third argument. In `xmlbuilder2` text nodes are always explicity created with the `txt` function.
+In `xmlbuilders`, the `ele` function can create a default text node if a string is passed as its third argument. In `xmlbuilder2`, text nodes are always explicity created with the `txt` function.
 
 ```js
 const xmlbuilder = require("xmlbuilder");
@@ -30,10 +30,10 @@ const root = document().ele("root", { att: "val" }).txt("text node");
 ```
 
 ### raw text nodes are removed
-`xmlbuilder-js` allows bypassing of XML character escaping rules with the `raw` function. This functionality does not exist in `xmlbuilder2` as it can potentially result in invalid XML documents.
+`xmlbuilder` allows bypassing of XML character escaping rules with the `raw` function. This functionality does not exist in `xmlbuilder2` as it can potentially result in invalid XML documents.
 
 ### JS object conversion syntax of processing instruction nodes is changed
-In `xmlbuilder-js`, a processing instruction node is created from a JS object key/value pair when the key starts with `"?"`. In `xmlbuilder2` both the instruction target and value is extracted from the object value.
+In `xmlbuilder`, a processing instruction node is created from a JS object key/value pair when the key starts with `"?"`. In `xmlbuilder2`, both the instruction target and value is extracted from the object value.
 
 ```js
 const xmlbuilder = require("xmlbuilder");
@@ -45,7 +45,7 @@ const root = document().ele("root").ele({ "?": "target content" });
 ```
 
 ### JS object conversion syntax of CDATA section nodes is changed
-In `xmlbuilder-js`, a CDATA section node is created from a JS object value when its key starts with `"#cdata"`. In `xmlbuilder2` the key should be `"$"`.
+In `xmlbuilder`, a CDATA section node is created from a JS object value when its key starts with `"#cdata"`. In `xmlbuilder2`, the key should be `"$"`.
 
 ```js
 const xmlbuilder = require("xmlbuilder");
@@ -57,7 +57,7 @@ const root = document().ele("root").ele({ "$": "value" });
 ```
 
 ### JS object conversion syntax of comment nodes is changed
-In `xmlbuilder-js`, a comment node is created from a JS object value when its key starts with `"#comment"`. In `xmlbuilder2` the key should be `"!"`.
+In `xmlbuilder`, a comment node is created from a JS object value when its key starts with `"#comment"`. In `xmlbuilder2`, the key should be `"!"`.
 
 ```js
 const xmlbuilder = require("xmlbuilder");
@@ -68,12 +68,18 @@ const { document } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "!": "value" });
 ```
 
+### `importDocument` function is renamed to `import`
+The `xmlbuilder` function `importDocument` is renamed to `import` in `xmlbuilder2`.
+
 ## New Features
 
 Following features are new in `xmlbuilder2`.
 
+### Full DOM implementation
+`xmlbuilder2` implements the DOM specification in its entirety. So it should be readily usable with any other library compatible with DOM interfaces.
+
 ### XML document parser
-`xmlbuilder2` can parse documents from an XML document string, JS object or a JSON string. In all cases the value to be parsed should be passed to the `document` function.
+`xmlbuilder2` can parse documents from an XML document string, JS object or a JSON string. The value to be parsed should be passed to the `document` function.
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -131,3 +137,28 @@ const frag = fragment(xmlObj);
 const jsonStr = `{ "node": [ {}, { "@att": "val"} ] }`;
 const frag = fragment(jsonStr);
 ```
+
+### Support for XML namespaces
+XML namespaces are fully supported in `xmlbuilder2`. `ele` and `att` functions accepts an optional argument for specifying an XML namespace.
+
+```js
+const { document } = require('xmlbuilder2');
+
+const root = document().ele("http://example.com/ns1", 'root');
+```
+
+## Comparison with `xmlbuilder`
+
+Following table compares `xmlbuilder2` with its previous version.
+
+Feature | `xmlbuilder` | `xmlbuilder2` | Notes
+----|----|----|----
+DOM compatibility | :heavy_plus_sign: | :heavy_check_mark: | `xmlbuilder` implements a small subset of the DOM specification
+XML namespaces | :x: | :heavy_check_mark: | 
+Document fragment nodes | :x: | :heavy_check_mark: | 
+Parsing JS objects | :heavy_check_mark: | :heavy_check_mark: | 
+Parsing XML strings | :x: | :heavy_check_mark: | 
+Serializing into JS objects | :x: | :heavy_check_mark: | 
+Serializing into XML strings | :heavy_check_mark: | :heavy_check_mark: | 
+Speed | :+1::+1: | :+1: | Unfortunately, `xmlbuilder2` is slower than its ancestor mostly due to various validity checks of its full DOM implementation. It is still much faster than other DOM implementations tested though.
+Creating an XML document in chunks | :heavy_check_mark: | :x: | 
