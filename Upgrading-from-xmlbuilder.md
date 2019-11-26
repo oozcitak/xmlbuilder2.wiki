@@ -18,7 +18,7 @@ const root = document().ele("root");
 `xmlbuilder` can create an XML document in chunks by passing a callback function to its `begin` function. This functionality does not exist in `xmlbuilder2`.
 
 ### `ele` function does not accept a string argument for a default text node
-In `xmlbuilders`, the `ele` function can create a default text node if a string is passed as its third argument. In `xmlbuilder2`, text nodes are always explicity created with the `txt` function.
+In `xmlbuilder`, the `ele` function can create a default text node if a string is passed as its third argument. In `xmlbuilder2`, text nodes are always explicity created with the `txt` function.
 
 ```js
 const xmlbuilder = require("xmlbuilder");
