@@ -61,8 +61,7 @@ const serializedXML = `
     <aircraft>F-14 Tomcat</aircraft>
     <aircraft>MiG-28</aircraft>
   </hangar>
-</topgun>
-`;
+</topgun>`;
 
 const doc = document(serializedXML);
 const xml = doc.end({ prettyPrint: true });
