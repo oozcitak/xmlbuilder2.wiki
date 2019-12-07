@@ -2,7 +2,7 @@
 ```xml
 <?xml version="1.0"?>
 <root att="val">
-  <foo/>
+  <foo>
     <bar>foobar</bar>
   </foo>
   <baz/>
