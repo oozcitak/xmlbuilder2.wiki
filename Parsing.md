@@ -45,7 +45,7 @@ will result in:
 
 # XML Strings
 
-Strings containing the serialization of an XML document is parsed into an XML tree.
+A string containing the serialization of an XML document is parsed into an XML document tree.
 
 ```js
 const { document } = require('xmlbuilder2');
