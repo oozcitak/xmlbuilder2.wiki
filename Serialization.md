@@ -137,18 +137,16 @@ new Map([
 
 In addition to `format` there are a number of settings for customizing the output of serializers.
 
-Key | Type | Default | Description
------------|------------|---------------|------------
-format | string | "text" | Output format. Either "object", "text", "json" or "map".
-headless | boolean | false | Suppresses the XML declaration from the output.
-prettyPrint | boolean | false | Pretty-prints the XML tree.
-indent | string | "  " | Determines the indentation string for pretty printing. Defaults to two space characters.
-newline | string | "\n" | Determines the newline string for pretty printing.
-offset | number | 0 | Defines a fixed number of indentations to add to every line.
-width | number | 80 | Determines the maximum column width.
-allowEmptyTags | boolean | false | Produces closing tags for empty element nodes. With this option set to `true`, closing tags will be produced for element nodes without child nodes, e.g. `<node></node>`. Otherwise, empty element nodes will be self-closed, e.g. `<node/>`.
-indentTextOnlyNodes | boolean | false | Indents contents of text-only element nodes. Defaults to `false` which keeps a text node on the same line with its containing element node, e.g. `<node>some text</node>`. Otherwise, it will be printed on a new line. _Note:_ Element nodes with mixed content are always indented regardless of this setting.
-spaceBeforeSlash | boolean | false | Inserts a space character before the slash character of self-closing tags. With this options set to `true`, a space character will be inserted before the slash character of self-closing tags, e.g. `<node />`.
-noDoubleEncoding | boolean | false | Prevents existing html entities from being re-encoded.
+* `format` - Output format. Either `"object"`, `"text"`, `"json"` or `"map"`. Defaults to `"text"`.
+* `headless` - Suppresses the XML declaration from the output. Defaults to `false`.
+* `prettyPrint` - Pretty-prints the XML tree. Defaults to `false`.
+* `indent` - Determines the indentation string for pretty printing. Defaults to two space characters.
+* `newline` - Determines the newline string for pretty printing. Defaults to `"\n"`.
+* `offset` - Defines a fixed number of indentations to add to every line. Defaults to `0`.
+* `width` - Determines the maximum column width. Defaults to `80`.
+* `allowEmptyTags` - Produces closing tags for empty element nodes. With this option set to `true`, closing tags will be produced for element nodes without child nodes, e.g. `<node></node>`. Otherwise, empty element nodes will be self-closed, e.g. `<node/>`. Defaults to `false`.
+* `indentTextOnlyNodes` - Indents contents of text-only element nodes. Defaults to `false` which keeps a text node on the same line with its containing element node, e.g. `<node>some text</node>`. Otherwise, it will be printed on a new line. **Note:** Element nodes with mixed content are always indented regardless of this setting.
+* `spaceBeforeSlash` - Inserts a space character before the slash character of self-closing tags. With this options set to `true`, a space character will be inserted before the slash character of self-closing tags, e.g. `<node />`. Defaults to `false`.
+* `noDoubleEncoding` - Prevents existing html entities from being re-encoded. Defaults to `false`.
 
 
