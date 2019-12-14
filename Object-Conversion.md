@@ -62,11 +62,11 @@ console.log(doc.end({ prettyPrint: true }));
 
 Although this allows element and text nodes to be easily created, a special syntax is needed for other types of nodes and element attributes. This special syntax is provided with converter strings.  Default converter strings and their behavior are as follows.
 
-## Converter Strings
+### Converter Strings
 
 Converter strings can be customized with the `convert` option while initializing the builder; see [builder options](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Options).
 
-### att
+#### att
 
 Converts its key-value pair to an element attribute. Defaults to `"@"`. Multiple attributes can also be grouped under the attribute key.
 ```js
@@ -79,7 +79,7 @@ are both converted into:
 ````
 ___
 
-### ins
+#### ins
 
 Converts its value to a processing instruction node. Defaults to `"?"`. Instruction target and value should be separated with a single space character.
 ```js
@@ -95,7 +95,7 @@ becomes:
 ````
 ___
 
-### text
+#### text
 
 Converts its value to a text node if is a string, otherwise expands its value under its parent element node. Defaults to `"#"`.
 ```js
@@ -107,7 +107,7 @@ becomes:
 ```xml
 <monologue>Talk to me Goose!</monologue>
 ````
-_Note:_ Since JS objects cannot contain duplicate keys, multiple text nodes can be created by adding some unique text after each object key or grouping node contents in an array.
+**Note:** Since JS objects cannot contain duplicate keys, multiple text nodes can be created by adding some unique text after each object key or grouping node contents in an array.
 ```js
 obj1 = { monologue: {
   '#1': 'Talk to me Goose!',
@@ -125,7 +125,7 @@ both become:
 ```xml
 <monologue>Talk to me Goose!Talk to me...</monologue>
 ````
-_Note:_ `"#"` also allows mixed content. Example:
+**Note:** `"#"` also allows mixed content. Example:
 ```js
 obj1 = { monologue: {
   '#1': 'Talk to me Goose!',
@@ -150,7 +150,7 @@ both become:
 ```
 ___
 
-### cdata
+#### cdata
 Converts its value to a CDATA section node. Defaults to `"$"`.
 ```js
 obj = { 
@@ -165,7 +165,7 @@ becomes:
 ````
 ___
 
-### comment
+#### comment
 Converts its value to a comment node. Defaults to `"!"`.
 ```js
 obj = {
