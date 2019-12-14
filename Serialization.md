@@ -20,7 +20,8 @@ const xmlString = `
 const doc = document(xmlString);
 ```
 
-# JS Objects
+### JS Objects
+
 The above document representation stored in the variable `doc` can be serialized into a JS object by calling the `end` function with the `format` argument set to `"object"`:
 ```js
 const obj = doc.end({ format: "object" });
@@ -46,7 +47,8 @@ which will result in the following JS object:
 }
 ```
 
-# XML String
+### XML String
+
 Similarly, the document can be serialized into an XML string by setting the `format` to `"text"`:
 ```js
 const serializedXML = doc.end({ format: "text", prettyPrint: true });
@@ -68,7 +70,8 @@ which will result in the following string:
 ```
 Here `prettyPrint` is an optional argument which indents the output string according to the depth of the XML tree. See the end of this page for different pretty printing settings. Also note that `"text"` is the default serialization format, hence can be omitted in this case.
 
-# JSON
+### JSON
+
 The document can also be serialized into a JSON string by setting the `format` to `"json"`:
 ```js
 const jsonString = doc.end({ format: "json", prettyPrint: true });
@@ -106,7 +109,8 @@ which will result in the following string:
 }
 ```
 
-# Map
+### Map
+
 This format is similar to JS object, however ES6 maps are used. The `format` argument is `"map"`:
 ```js
 const obj = doc.end({ format: "map" });
@@ -129,7 +133,7 @@ new Map([
 ])
 ```
 
-# Serialization Settings
+### Serialization Settings
 
 In addition to `format` there are a number of settings for customizing the output of serializers.
 
