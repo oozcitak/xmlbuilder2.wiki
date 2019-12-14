@@ -1,8 +1,9 @@
-## Implementation Changes
+### Implementation Changes
 
 Please note the following changes if you are upgrading from [xmlbuilder](https://github.com/oozcitak/xmlbuilder-js).
 
-### `create` and `begin` functions are replaced by `document`
+#### `create` and `begin` functions are replaced by `document`
+
 `xmlbuilder` exports two functions for creating a new XML document: `create` and `begin`. `create` creates a document with a root element node and returns this node and `begin` creates and returns an empty XML document. In `xmlbuilder2` there is a single `document` function which creates an empty XML document and returns the document node.
 
 ```js
@@ -14,10 +15,12 @@ const { document } = require("xmlbuilder2");
 const root = document().ele("root");
 ```
 
-### `begin` with callback is removed
+#### `begin` with callback is removed
+
 `xmlbuilder` can create an XML document in chunks by passing a callback function to its `begin` function. This functionality does not exist in `xmlbuilder2`.
 
-### `ele` function does not accept a string argument for a default text node
+#### `ele` function does not accept a string argument for a default text node
+
 In `xmlbuilder`, the `ele` function can create a default text node if a string is passed as its third argument. In `xmlbuilder2`, text nodes are always explicity created with the `txt` function.
 
 ```js
@@ -29,10 +32,12 @@ const { document } = require("xmlbuilder2");
 const root = document().ele("root", { att: "val" }).txt("text node");
 ```
 
-### raw text nodes are removed
+#### raw text nodes are removed
+
 `xmlbuilder` allows bypassing of XML character escaping rules with the `raw` function. This functionality does not exist in `xmlbuilder2` as it can potentially result in invalid XML documents.
 
-### JS object conversion syntax of processing instruction nodes is changed
+#### JS object conversion syntax of processing instruction nodes is changed
+
 In `xmlbuilder`, a processing instruction node is created from a JS object key/value pair when the key starts with `"?"`. In `xmlbuilder2`, both the instruction target and value is extracted from the object value.
 
 ```js
@@ -44,7 +49,8 @@ const { document } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "?": "target content" });
 ```
 
-### JS object conversion syntax of CDATA section nodes is changed
+#### JS object conversion syntax of CDATA section nodes is changed
+
 In `xmlbuilder`, a CDATA section node is created from a JS object value when its key starts with `"#cdata"`. In `xmlbuilder2`, the key should be `"$"`.
 
 ```js
@@ -56,7 +62,8 @@ const { document } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "$": "value" });
 ```
 
-### JS object conversion syntax of comment nodes is changed
+#### JS object conversion syntax of comment nodes is changed
+
 In `xmlbuilder`, a comment node is created from a JS object value when its key starts with `"#comment"`. In `xmlbuilder2`, the key should be `"!"`.
 
 ```js
@@ -68,17 +75,20 @@ const { document } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "!": "value" });
 ```
 
-### `importDocument` function is renamed to `import`
+#### `importDocument` function is renamed to `import`
+
 The `xmlbuilder` function `importDocument` is renamed to `import` in `xmlbuilder2`.
 
-## New Features
+### New Features
 
 Following features are new in `xmlbuilder2`.
 
-### Full DOM implementation
+#### Full DOM implementation
+
 `xmlbuilder2` implements the DOM specification in its entirety. So it should be readily usable with any other library compatible with DOM interfaces.
 
-### XML document parser
+#### XML document parser
+
 `xmlbuilder2` can parse documents from an XML document string, JS object or a JSON string. The value to be parsed should be passed to the `document` function.
 
 ```js
@@ -97,7 +107,8 @@ const jsonStr = `{ "root": { "@att": "val", "foo": { "bar": "foobar" } } }`;
 const doc = document(jsonStr);
 ```
 
-### XML document serializer
+#### XML document serializer
+
 Similarly, `xmlbuilder2` can serialize documents into an XML document string, JS object or a JSON string with the `end` function.
 
 ```js
@@ -116,7 +127,8 @@ doc.end({ format: "object"}); // { root: { '@att': 'val', foo: { bar: 'foobar' }
 doc.end({ format: "json"}); // `{ "root": { "@att": "val", "foo": { "bar": "foobar" } } }`
 ```
 
-### Support for document fragment nodes
+#### Support for document fragment nodes
+
 `xmlbuilder2` can create document fragment nodes with the `fragment` function.
 
 ```js
@@ -138,7 +150,8 @@ const jsonStr = `{ "node": [ {}, { "@att": "val"} ] }`;
 const frag = fragment(jsonStr);
 ```
 
-### Support for XML namespaces
+#### Support for XML namespaces
+
 XML namespaces are fully supported in `xmlbuilder2`. `ele` and `att` functions accepts an optional argument for specifying an XML namespace.
 
 ```js
@@ -147,7 +160,7 @@ const { document } = require('xmlbuilder2');
 const root = document().ele("http://example.com/ns1", 'root');
 ```
 
-## Comparison with `xmlbuilder`
+### Comparison with `xmlbuilder`
 
 Following table compares `xmlbuilder2` with its previous version.
 
