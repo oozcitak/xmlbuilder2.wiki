@@ -62,7 +62,9 @@ console.log(doc.end({ prettyPrint: true }));
 
 Although this allows element and text nodes to be easily created, a special syntax is needed for other types of nodes and element attributes. This special syntax is provided with converter strings.  Default converter strings and their behavior are as follows.
 
-_Note:_ Converter strings can be customized with the `convert` option while initializing the builder.
+## Converter Strings
+
+Converter strings can be customized with the `convert` option while initializing the builder; see [builder options](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Options).
 
 ### att
 
