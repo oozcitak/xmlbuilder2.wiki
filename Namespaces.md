@@ -1,6 +1,7 @@
 Below examples are adopted from [Martin Honnen's blog](https://blogs.msmvps.com/martin-honnen/2009/04/13/creating-xml-with-namespaces-with-javascript-and-the-w3c-dom/).
 
-# Default Namespace
+### Default Namespace
+
 A default namespace declaration attribute can be specified as follows:
 ```js
 const { document } = require('xmlbuilder2');
@@ -17,7 +18,8 @@ which would result in the following:
 ```xml
 <root xmlns="http://example.com/ns1"><foo>bar</foo></root>
 ```
-# Namespace Declaration Attribute
+### Namespace Declaration Attribute
+
 A namespace declaration attribute can be specified as follows:
 ```js
 const { document } = require('xmlbuilder2');
@@ -41,7 +43,8 @@ which would result in the following:
  <foo>bar</foo>
 </root>
 ```
-# Element with Namespace
+### Element with Namespace
+
 An element with a namespace declaration can be specified as follows:
 ```js
 const { document } = require('xmlbuilder2');
@@ -63,7 +66,8 @@ which would result in the following:
   <script type="text/ecmascript" xlink:href="foo.js"/>
 </svg>
 ```
-# Attribute with Namespace
+### Attribute with Namespace
+
 An attribute with a namespace declaration can be specified as follows:
 ```js
 const { document } = require('xmlbuilder2');
