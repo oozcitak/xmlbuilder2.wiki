@@ -1,6 +1,6 @@
 `xmlbuilder2` can create an XML document by parsing a number of different formats. Parsers are transparently used by the `document` and `fragment` functions exported by the module.
 
-# JS Objects
+### JS Objects
 
 JS objects are expanded by creating child element nodes from object keys.
 
@@ -43,7 +43,7 @@ will result in:
 </topgun>
 ```
 
-# XML Strings
+### XML Strings
 
 A string containing the serialization of an XML document is parsed into an XML document tree.
 
@@ -69,7 +69,7 @@ console.log(xml);
 ```
 This will result in the same XML document given above.
 
-# JSON
+### JSON
 
 JSON strings representing the XML document tree are expanded by creating child element nodes from object keys.
 
@@ -97,7 +97,7 @@ console.log(xml);
 ```
 This will result in the same XML document given above.
 
-# Maps
+### Maps
 
 In addition to plain JS objects, ES6 maps are also converted into XML nodes.
 
