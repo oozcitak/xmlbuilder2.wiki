@@ -1,6 +1,6 @@
 This page documents the various options that can be used to customize the behavior of XML builder.
 
-# Settings related to the XML declaration
+## Settings related to the XML declaration
 
 * `version` - A version number string: `1.0` or `1.1`. This also changes character validation. Defaults to `1.0` if omitted.
 * `encoding` - Encoding declaration, e.g. `UTF-8`. No encoding declaration will be produced if omitted.
@@ -8,7 +8,7 @@ This page documents the various options that can be used to customize the behavi
 
 **Note:** XML declaration can be specified later with the `dec` function.
 
-# Settings related to value conversions
+## Settings related to value conversions
 
 * `keepNullNodes` - whether nodes with `null` values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores nodes with `null` values. When set to `true`, `null` will be treated as an empty string.
 * `keepNullAttributes` - whether attributes with null values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores attributes with `null` values. When set to `true`, `null` will be treated as an empty string.
