@@ -791,7 +791,7 @@ root.ele("b")
     .ele("c");
 let names = [];
 root.forEachDescendant(n => names.push(n.nodeName));
-console.log(names); // ["a", "b", "d", "e", "c]
+console.log(names); // ["b", "d", "e", "c]
 ```
 
 </details>
