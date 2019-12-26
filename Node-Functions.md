@@ -263,7 +263,7 @@ console.log(child.end({ prettyPrint: true }));
 </details>
 
 <details>
-<summary><code><strong>ele</strong>(<code>obj</code>: object)</code></summary>
+<summary><code><strong>ele</strong>(<code>contents</code>: string | object)</code></summary>
 <br/>
 
 Creates a new element node by converting the given JS object into XML nodes and
@@ -271,7 +271,7 @@ returns the last top level element node created. See the
 [object conversion](https://github.com/oozcitak/xmlbuilder2/wiki/Object-Conversion)
 page for details.
 
-* `obj` - a JS object representing nodes to insert
+* `contents` - a JS object representing nodes to insert or a string containing an XML document in either XML or JSON format
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -294,6 +294,22 @@ console.log(baz.end({ prettyPrint: true }));
 </root>
 ```
 
+If the `contents` argument contains an XML or JSON string, `ele` parses
+the string and creates new nodes under the current node.
+```js
+const doc = document().ele("root")
+  .ele("<foo><bar>foobar</bar></foo>")
+  .doc();
+console.log(doc.end({ prettyPrint: true }));
+```
+```xml
+<?xml version="1.0"?>
+<root>
+  <foo>
+    <bar>foobar</bar>
+  </foo>
+</root>
+```
 </details>
 
 ___
