@@ -6,15 +6,20 @@ tree using the following functions which are defined on XML nodes.
 
 ###  att
 
-Creates or updates an element attribute and returns the current element node.
+Creates or updates an attribute node and adds it into its parent element node.
 
-▸ **att**(`namespace`: string, `name`: string, `value`: string)
+<details>
+<summary><code><strong>att</strong>(<code>namespace</code>: string, <code>name</code>: string, <code>value</code>: string)</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`namespace` | string | namespace of the attribute |
-`name` | string | attribute name |
-`value` | string | attribute value  |
+Creates or updates an element attribute with the given namespace URI, name and 
+value and returns its parent element node. If an attribute with the same namespace
+URI and name exists, its value will be updated, otherwise a new attribute
+will be created.
+
+* `namespace` - namespace URI
+* `name` - attribute name
+* `value` - attribute value
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -27,12 +32,18 @@ console.log(root.end({ prettyPrint: true }));
 <root xmlns:ns1="http://example.com/ns1" ns1:att="val"/>
 ```
 
-▸ **att**(`name`: string, `value`: string)
+</details>
 
-Name | Type | Description |
------- | ------ | ------ |
-`name` | string | attribute name |
-`value` | string | attribute value  |
+<details>
+<summary><code><strong>att</strong>(<code>name</code>: string, <code>value</code>: string)</code></summary>
+<br/>
+
+Creates or updates an element attribute with the given name and value returns 
+its parent element node. If an attribute with the same name exists, its value
+will be updated, otherwise a new attribute will be created.
+
+* `name` - attribute name
+* `value` - attribute value
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -45,11 +56,16 @@ console.log(root.end({ prettyPrint: true }));
 <root att="val"/>
 ```
 
-▸ **att**(`obj`: object)
+</details>
 
-Name | Type | Description |
------- | ------ | ------ |
-`obj` | object | a JS object containing element attributes and values  |
+<details>
+<summary><code><strong>att</strong>(<code>obj</code>: object)</code></summary>
+<br/>
+
+Creates element attributes from each key/value pair of the given object and 
+returns the parent element node.
+
+* `obj` - a JS object containing element attributes and values
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -62,18 +78,20 @@ console.log(root.end({ prettyPrint: true }));
 <root att1="val1" att2="val2"/>
 ```
 
+</details>
+
 ___
 
 ###  com
 
-Creates a new comment node and appends it to the list of child nodes and returns
-the current element node.
+Creates a new comment node, appends it to the list of child nodes and returns
+the parent element node.
 
-▸ **com**(`content`: string)
+<details>
+<summary><code><strong>com</strong>(<code>content</code>: string)</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`content` | string | node content  |
+* `content` - node content
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -88,18 +106,20 @@ console.log(root.end({ prettyPrint: true }));
 </root>
 ```
 
+</details>
+
 ___
 
 ###  dat
 
 Creates a new CDATA node and appends it to the list of child nodes and returns
-the current element node.
+the parent element node.
 
-▸ **dat**(`content`: string)
+<details>
+<summary><code><strong>dat</strong>(<code>content</code>: string)</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`content` | string | node content  |
+* `content` - node content
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -114,23 +134,23 @@ console.log(root.end({ prettyPrint: true }));
 </root>
 ```
 
+</details>
+
 ___
 
 ###  dec
 
-Creates or updates the XML declaration and returns the current element node.
+Creates or updates the XML declaration and returns the current node.
 
-▸ **dec**(`options`: object)
+<details>
+<summary><code><strong>dec</strong>(<code>options</code>: object)</code></summary>
+<br/>
 
-▪ **options**: *object*
+* `options` - declaration options
 
-declaration options
-
-Name | Type | Description |
------- | ------ | ------ |
-`version` | "1.0" &#124; "1.1" | a version number string, e.g. `"1.0"` |
-`encoding?` | undefined &#124; string | encoding declaration, e.g. `"UTF-8"` |
-`standalone?` | undefined &#124; false &#124; true | standalone document declaration |
+  * `version` - a version number string: "1.0" or "1.1". This also changes character validation. Defaults to 1.0 if omitted.
+  * `encoding` - Encoding declaration, e.g. `UTF-8`. No encoding declaration will be produced if omitted.
+  * `standalone` - standalone document declaration: `true` or `false`. No standalone document declaration will be produced if omitted.
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -143,25 +163,25 @@ console.log(root.end({ prettyPrint: true }));
 <root/>
 ```
 
+</details>
+
 ___
 
 ###  dtd
 
-Creates a new DocType node and inserts it into the document. If the
+Creates or updates the DocType node of the document. If the
 document already contains a DocType node it will be replaced by the new
 node. Otherwise it will be inserted before the document element node.
 
-Returns the current element node.
+<details>
+<summary><code><strong>dtd</strong>(<code>options</code>: object)</code></summary>
+<br/>
 
-▸ **dtd**(`options?`: object)
+Creates a new DocType node and inserts it into the document.
 
-▪ **options**: *object*
-
-Name | Type | Description |
------- | ------ | ------ |
-`pubID?` | string | Public identifier of the DTD  |
-`sysID?` | string | System identifier of the DTD  |
-
+* `options` - DocType options
+  * `pubID` - public identifier of the DTD (optional)
+  * `sysID` - system identifier of the DTD (optional)
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -177,24 +197,28 @@ console.log(root.end({ prettyPrint: true }));
 <HTML/>
 ```
 
+</details>
+
 ___
 
 ###  ele
 
-Creates a new element node and appends it to the list of child nodes. Returns
-the new element node. 
+Creates a new element node and appends it to the list of child nodes.
 
-_Note:_ If multiple element nodes are created with a single `ele`
-call, returns the last top level element node created.
+_Note:_ The `ele` function returns the newly created element node. If multiple
+element nodes are created with a single `ele` call, it returns the last top
+level element node created.
 
-▸ **ele**(`namespace`: string, `name`: string, `attributes?`: object)
+<details>
+<summary><code><strong>ele</strong>(<code>namespace</code>: string, <code>name</code>: string, <code>attributes</code>?: object)</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`namespace` | string | element namespace |
-`name` | string | element name |
-`attributes?` | object | a JS object with element attributes  |
+Creates a new element node with the given namespace URI, tag name and 
+attributes and returns its parent element node.
 
+* `namespace` - namespace URI
+* `name` - tag name
+* `attributes` - a JS object containing key/value pairs of element attributes (optional)
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -211,12 +235,17 @@ console.log(child.end({ prettyPrint: true }));
 </root>
 ```
 
-▸ **ele**(`name`: string, `attributes?`: object))
+</details>
 
-Name | Type | Description |
------- | ------ | ------ |
-`name` | string | element name |
-`attributes?` | object | a JS object with element attributes  |
+<details>
+<summary><code><strong>ele</strong>(<code>name</code>: string, <code>attributes</code>?: object)</code></summary>
+<br/>
+
+Creates a new element node with the given tag name and attributes and returns 
+its parent element node.
+
+* `name` - tag name
+* `attributes` - a JS object containing key/value pairs of element attributes (optional)
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -231,11 +260,18 @@ console.log(child.end({ prettyPrint: true }));
 </root>
 ```
 
-▸ **ele**(`obj`: object)
+</details>
 
-Name | Type | Description |
------- | ------ | ------ |
-`obj` | object | a JS object representing nodes to insert  |
+<details>
+<summary><code><strong>ele</strong>(<code>obj</code>: object)</code></summary>
+<br/>
+
+Creates a new element node by converting the given JS object into XML nodes and
+returns the last top level element node created. See the
+[object conversion](https://github.com/oozcitak/xmlbuilder2/wiki/Object-Conversion)
+page for details.
+
+* `obj` - a JS object representing nodes to insert
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -258,6 +294,8 @@ console.log(baz.end({ prettyPrint: true }));
 </root>
 ```
 
+</details>
+
 ___
 
 ###  import
@@ -269,15 +307,14 @@ _Note:_ The node will be cloned before being imported and this clone will be
 inserted into the document; not the original node.
 
 _Note:_ If the imported node is a document, its document element node will be
-imported. If the imported node is a document fragment its child nodes will be
+imported. If the imported node is a document fragment, its child nodes will be
 imported. 
 
-▸ **import**(`node`: XMLBuilderNode)
+<details>
+<summary><code><strong>import</strong>(<code>node</code>: XMLBuilderNode)</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`node` | XMLBuilderNode | the node to import |
-
+* `node` - the node to import
 
 ```js
 import { document, fragment } from "xmlbuilder2";
@@ -295,19 +332,21 @@ console.log(root.end({ prettyPrint: true }));
 </root>
 ```
 
+</details>
+
 ___
 
 ###  ins
 
-Creates a new processing instruction node and appends it to the list of
-child nodes. Returns the current element node.
+Creates a new processing instruction node, appends it to the list of child nodes
+and returns the parent element node.
 
-▸ **ins**(`target`: string, `content?`: undefined | string)
+<details>
+<summary><code><strong>ins</strong>(<code>target</code>: string, <code>content</code>: string)</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`target` | string | instruction target |
-`content?` | undefined &#124; string | node content  |
+* `target` - instruction target
+* `content` - node content
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -321,13 +360,18 @@ console.log(root.end({ prettyPrint: true }));
   <?bar version="13.0"?>
 </root>
 ```
+
+</details>
+
 ___
 
 ###  remove
 
-Removes this node from the XML document and returns the parent element node.
+Removes a node from the XML document and returns its parent element node.
 
-▸ **remove**()
+<details>
+<summary><code><strong>remove</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -340,18 +384,50 @@ console.log(root.end({ prettyPrint: true }));
 <root/>
 ```
 
+</details>
+
 ___
 
 ###  removeAtt
 
-Removes an attribute or a list of attributes optionally with specific namespace.
-Returns the current element node.
+Removes an attribute.
 
-▸ **removeAtt**(`name`: string | string[])
+<details>
+<summary><code><strong>removeAtt</strong>(<code>namespace</code>: string, <code>name</code>: string | string[])</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`name` | string &#124; string[] | attribute name or an array with attribute names |
+Removes an attribute or a list of attributes optionally with the given namespace.
+Returns the parent element node.
+
+* `namespace` - namespace URI
+* `name` - attribute name or an array of attribute names to remove
+
+
+const root = document().ele("root").att("http://example.com/ns1", "att", "val");
+
+```js
+const { document } = require('xmlbuilder2');
+
+const root = document().ele("root")
+  .att("http://example.com/ns1", "att", "val");
+  .att({ "att1": "val1", "att2": "val2", "att3": "val3" })
+  .removeAtt("http://example.com/ns1", "att");
+console.log(root.end({ prettyPrint: true }));
+```
+```xml
+<?xml version="1.0"?>
+<root att1="val1" att2="val2" att3="val3"/>
+```
+
+</details>
+
+<details>
+<summary><code><strong>removeAtt</strong>(<code>name</code>: string | string[])</code></summary>
+<br/>
+
+Removes an attribute or a list of attributes and returns the parent element node.
+
+* `name` - attribute name or an array of attribute names to remove
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -366,25 +442,20 @@ console.log(root.end({ prettyPrint: true }));
 <root att2="val2"/>
 ```
 
-▸ **removeAtt**(`namespace`: string, `name`: string | string[])
-
-Name | Type | Description |
------- | ------ | ------ |
-`namespace` | string | namespace of the attribute to remove |
-`name` | string &#124; string[] | attribute name or an array with attribute names |
+</details>
 
 ___
 
 ###  txt
 
-▸ **txt**(`content`: string)
+Creates a new text node and appends it to the list of child nodes and returns
+the parent element node.
 
-Creates a new text node and appends it to the list of child nodes.
-Returns the current element node.
+<details>
+<summary><code><strong>txt</strong>(<code>content</code>: string)</code></summary>
+<br/>
 
-Name | Type | Description |
------- | ------ | ------ |
-`content` | string | node content  |
+* `content` - node content
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -397,6 +468,8 @@ console.log(root.end({ prettyPrint: true }));
 <root>val</root>
 ```
 
+</details>
+
 
 ## Traversal
 
@@ -404,7 +477,9 @@ console.log(root.end({ prettyPrint: true }));
 
 Returns the document node. `doc` can be called from anywhere in the document.
 
-▸ **doc**()
+<details>
+<summary><code><strong>doc</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -413,6 +488,7 @@ const root = document().ele("root");
 const doc = root.doc();
 ```
 
+</details>
 
 ___
 
@@ -420,7 +496,9 @@ ___
 
 Returns the first child node.
 
-▸ **first**()
+<details>
+<summary><code><strong>first</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -430,13 +508,18 @@ const root = document().ele("root")
   .ele("node2").up();
 const node1 = root.first();
 ```
+
+</details>
+
 ___
 
 ###  last
 
 Returns the last child node.
 
-▸ **last**()
+<details>
+<summary><code><strong>last</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -447,13 +530,17 @@ const root = document().ele("root")
 const node2 = root.last();
 ```
 
+</details>
+
 ___
 
 ###  next
 
 Returns the next sibling node.
 
-▸ **next**()
+<details>
+<summary><code><strong>next</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -465,13 +552,17 @@ const node1 = root.first();
 const node2 = node1.next();
 ```
 
+</details>
+
 ___
 
 ###  prev
 
 Returns the previous sibling node.
 
-▸ **prev**()
+<details>
+<summary><code><strong>prev</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -483,6 +574,8 @@ const node2 = root.last();
 const node1 = node2.prev();
 ```
 
+</details>
+
 ___
 
 ###  root
@@ -490,7 +583,9 @@ ___
 Returns the root element node. Root element node is the document element node of
 the XML document. `root` can be called from anywhere in the document.
 
-▸ **root**()
+<details>
+<summary><code><strong>root</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -499,55 +594,139 @@ const grandChild = document().ele("root").ele("child").ele("grandchild");
 const root = grandchild.root();
 ```
 
-___
-
-###  traverseAncestors
-
-Returns a new iterator which traverses through ancestor nodes of an element node 
-in reverse tree order. For example, for the following tree:
-```
-     a (document node)
-    / \
-   b   c
-  / \
- d   e
-```
-`e.traverseAncestors()` visits `b, a`
-
-▸ **traverseAncestors**()
+</details>
 
 ___
 
-###  traverseAttributes
+###  forEachAncestor
 
-Returns a new iterator which traverses through attribute nodes of an element node.
+Applies a callback function to ancestor nodes of the current node. Ancestor nodes
+are visited in reverse tree order. Returns the current node.
 
-▸ **traverseAttributes**()
+<details>
+<summary><code><strong>forEachAncestor</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<br/>
 
-___
+* `callback` - a callback function which receives each ancestor node as its single argument.
 
-###  traverseChildren
-
-Returns a new iterator which traverses through the child nodes of an element node.
-
-▸ **traverseChildren**()
-
-___
-
-###  traverseDescendants
-
-Returns a new iterator which traverses through descendant nodes of an element node in tree order.
 For example, for the following tree:
 ```
-     a (document node)
+     (document node)
+     |
+     a (root node)
     / \
    b   c
   / \
  d   e
 ```
-`a.traverseDescendants()` visits `b, d, e, c`
+```js
+const { document } = require('xmlbuilder2');
 
-▸ **traverseDescendants**()
+const root = document().ele("a");
+root.ele("b")
+      .ele("d")
+      .ele("e")
+    .up()
+    .ele("c");
+const eNode = root.first().last();
+let names = [];
+eNode.forEachAncestor(n => names.push(n.nodeName));
+console.log(names); // ["b", "a", "#document"]
+```
+
+</details>
+
+___
+
+###  forEachAttribute
+
+Applies a callback function to attribute nodes of the current element node.
+Returns the current node.
+
+<details>
+<summary><code><strong>forEachAttribute</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<br/>
+
+* `callback` - a callback function which receives each attribute as its single argument.
+
+```js
+const { document } = require('xmlbuilder2');
+
+const root = document().ele("root")
+  .att({ "att1": "val1", "att2": "val2", "att3": "val3" });
+
+let names = [];
+root.forEachAttribute(n => names.push(n.nodeName));
+console.log(names); // ["att1", "att2", "att3"]
+```
+
+</details>
+
+___
+
+###  forEachChild
+
+Applies a callback function to child nodes of the current node.  Returns the 
+current node.
+
+<details>
+<summary><code><strong>forEachChild</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<br/>
+
+* `callback` - a callback function which receives each child node as its single argument.
+
+```js
+const { document } = require('xmlbuilder2');
+
+const root = document().ele("root");
+root.ele("a").up()
+    .ele("b").up()
+    .ele("c").up();
+let names = [];
+root.forEachChild(n => names.push(n.nodeName));
+console.log(names); // ["a", "b", "c"]
+```
+
+</details>
+
+___
+
+###  forEachDescendant
+
+Applies a callback function to descendant nodes of the current node. Descendant
+nodes are visited in tree order. Returns the current node.
+
+<details>
+<summary><code><strong>forEachDescendant</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<br/>
+
+* `callback` - a callback function which receives each descendant node as its single argument.
+
+For example, for the following tree:
+```
+     (document node)
+     |
+     a (root node)
+    / \
+   b   c
+  / \
+ d   e
+```
+```js
+const { document } = require('xmlbuilder2');
+
+const root = document().ele("a");
+root.ele("b")
+      .ele("d")
+      .ele("e")
+    .up()
+    .ele("c");
+let names = [];
+root.forEachDescendant(n => names.push(n.nodeName));
+console.log(names); // ["a", "b", "d", "e", "c]
+```
+
+</details>
 
 ___
 
@@ -555,7 +734,9 @@ ___
 
 Returns the parent element node.
 
-▸ **up**()
+<details>
+<summary><code><strong>up</strong>()</code></summary>
+<br/>
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -565,12 +746,14 @@ const child = grandchild.up();
 const root = child.up();
 ```
 
+</details>
+
 ## Conversion
 
 Following functions can be used to convert an XML document into a string or an
-object. Please see
+object. See
 [serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings)
-in the wiki for the settings object used by these functions.
+page for the settings object used by these functions.
 
 _Note:_ `end` function converts the **entire** XML document, 
 where `toString` and `toObject` functions convert only the node they are called with.
@@ -580,7 +763,35 @@ where `toString` and `toObject` functions convert only the node they are called 
 Converts the entire XML document into its string or object representation. `end`
 can be called from anywhere in the document.
 
-▸ **end**(`writerOptions?`: object)
+<details>
+<summary><code><strong>end</strong>(<code>options</code>: object)</code></summary>
+<br/>
+
+* `options` - serialization options
+
+```js
+const { document } = require('xmlbuilder2');
+
+const doc = document()
+  .ele("root", { "att", "val" })
+    .ele("foo")
+      .ele("bar").txt("foobar")
+    .up()
+    .ele("baz")
+    .doc();
+console.log(doc.end({ prettyPrint: true }));
+```
+```xml
+<?xml version="1.0"?>
+<root att="val">
+  <foo>
+    <bar>foobar</bar>
+  </foo>
+  <baz/>
+</root>
+```
+
+</details>
 
 ___
 
@@ -588,7 +799,34 @@ ___
 
 Converts the node into its object representation.
 
-▸ **toObject**(`writerOptions?`: object)
+<details>
+<summary><code><strong>toObject</strong>(<code>options</code>: object)</code></summary>
+<br/>
+
+* `options` - serialization options
+
+```js
+const { document } = require('xmlbuilder2');
+
+const doc = document()
+  .ele("root", { "att", "val" })
+    .ele("foo")
+      .ele("bar").txt("foobar")
+    .up()
+    .ele("baz")
+    .doc();
+const foo = doc.first().first();
+console.log(foo.toObject());
+```
+```js
+{ 
+  foo: {
+    bar: "foobar"
+  }
+}
+```
+
+</details>
 
 ___
 
@@ -596,4 +834,29 @@ ___
 
 Converts the node into its string representation.
 
-▸ **toString**(`writerOptions?`: object)
+<details>
+<summary><code><strong>toString</strong>(<code>options</code>: object)</code></summary>
+<br/>
+
+* `options` - serialization options
+
+```js
+const { document } = require('xmlbuilder2');
+
+const doc = document()
+  .ele("root", { "att", "val" })
+    .ele("foo")
+      .ele("bar").txt("foobar")
+    .up()
+    .ele("baz")
+    .doc();
+const foo = doc.first().first();
+console.log(foo.toString({ prettyPrint: true }));
+```
+```xml
+<foo>
+  <bar>foobar</bar>
+</foo>
+```
+
+</details>
