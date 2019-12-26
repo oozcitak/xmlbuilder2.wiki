@@ -213,7 +213,7 @@ level element node created.
 <br/>
 
 Creates a new element node with the given namespace URI, tag name and 
-attributes and returns its parent element node.
+attributes and returns it.
 
 * `namespace` - namespace URI
 * `name` - tag name
@@ -241,7 +241,7 @@ console.log(child.end({ prettyPrint: true }));
 <br/>
 
 Creates a new element node with the given tag name and attributes and returns 
-its parent element node.
+it.
 
 * `name` - tag name
 * `attributes` - a JS object containing key/value pairs of element attributes (optional)
