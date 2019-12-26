@@ -31,11 +31,12 @@ ___
   * [last](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#last)
   * [prev](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#prev)
   * [root](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#root)
+  * [up](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#up)
+___
   * [forEachAncestor](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachAncestor)
   * [forEachAttribute](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachAttribute)
   * [forEachChild](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachChild)
   * [forEachDescendant](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachDescendant)
-  * [up](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#up)
 ___
   * [end](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end)
   * [toObject](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toObject)
