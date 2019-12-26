@@ -166,7 +166,7 @@ Following table compares `xmlbuilder2` with its predecessor.
 
 Feature | `xmlbuilder` | `xmlbuilder2` | Notes
 ----|----|----|----
-DOM compatibility | :heavy_plus_sign: | :heavy_check_mark: | `xmlbuilder` implements a small subset of the DOM specification
+DOM compatibility | :heavy_plus_sign: | :heavy_check_mark: | `xmlbuilder` implements a small subset of the DOM specification where `xmlbuilder2` is build on a full DOM implementation.
 XML namespaces | :x: | :heavy_check_mark: | 
 Document fragment nodes | :x: | :heavy_check_mark: | 
 Parsing JS objects | :heavy_check_mark: | :heavy_check_mark: | 
