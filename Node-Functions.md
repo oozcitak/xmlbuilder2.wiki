@@ -147,7 +147,6 @@ Creates or updates the XML declaration and returns the current node.
 <br/>
 
 * `options` - declaration options
-
   * `version` - a version number string: "1.0" or "1.1". This also changes character validation. Defaults to 1.0 if omitted.
   * `encoding` - Encoding declaration, e.g. `UTF-8`. No encoding declaration will be produced if omitted.
   * `standalone` - standalone document declaration: `true` or `false`. No standalone document declaration will be produced if omitted.
@@ -643,16 +642,37 @@ const root = grandchild.root();
 
 ___
 
+###  up
+
+Returns the parent element node.
+
+<details>
+<summary><code><strong>up</strong>()</code></summary>
+<br/>
+
+```js
+const { document } = require('xmlbuilder2');
+
+const grandChild = document().ele("root").ele("child").ele("grandchild");
+const child = grandchild.up();
+const root = child.up();
+```
+
+</details>
+
+## Iteration
+
 ###  forEachAncestor
 
 Applies a callback function to ancestor nodes of the current node. Ancestor nodes
 are visited in reverse tree order. Returns the current node.
 
 <details>
-<summary><code><strong>forEachAncestor</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<summary><code><strong>forEachAncestor</strong>(<code>callback</code>: (node: XMLBuilderNode) => void, <code>thisArg</code>?: any)</code></summary>
 <br/>
 
-* `callback` - a callback function which receives each ancestor node as its single argument.
+* `callback` - a callback function which receives each ancestor node as its single argument
+* `thisArg` - value to use as this when executing callback (optional)
 
 For example, for the following tree:
 ```
@@ -689,10 +709,11 @@ Applies a callback function to attribute nodes of the current element node.
 Returns the current node.
 
 <details>
-<summary><code><strong>forEachAttribute</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<summary><code><strong>forEachAttribute</strong>(<code>callback</code>: (node: XMLBuilderNode) => void, <code>thisArg</code>?: any)</code></summary>
 <br/>
 
-* `callback` - a callback function which receives each attribute as its single argument.
+* `callback` - a callback function which receives each attribute as its single argument
+* `thisArg` - value to use as this when executing callback (optional)
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -715,10 +736,11 @@ Applies a callback function to child nodes of the current node.  Returns the
 current node.
 
 <details>
-<summary><code><strong>forEachChild</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<summary><code><strong>forEachChild</strong>(<code>callback</code>: (node: XMLBuilderNode) => void, <code>thisArg</code>?: any)</code></summary>
 <br/>
 
-* `callback` - a callback function which receives each child node as its single argument.
+* `callback` - a callback function which receives each child node as its single argument
+* `thisArg` - value to use as this when executing callback (optional)
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -742,10 +764,11 @@ Applies a callback function to descendant nodes of the current node. Descendant
 nodes are visited in tree order. Returns the current node.
 
 <details>
-<summary><code><strong>forEachDescendant</strong>(<code>callback</code>: (node: XMLBuilderNode) => void)</code></summary>
+<summary><code><strong>forEachDescendant</strong>(<code>callback</code>: (node: XMLBuilderNode) => void, <code>thisArg</code>?: any)</code></summary>
 <br/>
 
-* `callback` - a callback function which receives each descendant node as its single argument.
+* `callback` - a callback function which receives each descendant node as its single argument
+* `thisArg` - value to use as this when executing callback (optional)
 
 For example, for the following tree:
 ```
@@ -773,25 +796,6 @@ console.log(names); // ["a", "b", "d", "e", "c]
 
 </details>
 
-___
-
-###  up
-
-Returns the parent element node.
-
-<details>
-<summary><code><strong>up</strong>()</code></summary>
-<br/>
-
-```js
-const { document } = require('xmlbuilder2');
-
-const grandChild = document().ele("root").ele("child").ele("grandchild");
-const child = grandchild.up();
-const root = child.up();
-```
-
-</details>
 
 ## Conversion
 
