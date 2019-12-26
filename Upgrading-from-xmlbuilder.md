@@ -162,7 +162,7 @@ const root = document().ele("http://example.com/ns1", 'root');
 
 ### Comparison with `xmlbuilder`
 
-Following table compares `xmlbuilder2` with its previous version.
+Following table compares `xmlbuilder2` with its predecessor.
 
 Feature | `xmlbuilder` | `xmlbuilder2` | Notes
 ----|----|----|----
@@ -173,5 +173,5 @@ Parsing JS objects | :heavy_check_mark: | :heavy_check_mark: |
 Parsing XML strings | :x: | :heavy_check_mark: | 
 Serializing into JS objects | :x: | :heavy_check_mark: | 
 Serializing into XML strings | :heavy_check_mark: | :heavy_check_mark: | 
-Speed | :+1::+1: | :+1: | Unfortunately, `xmlbuilder2` is slower than its ancestor mostly due to various validity checks of its full DOM implementation. It is still much faster than other DOM implementations tested though.
+Speed | :+1::+1: | :+1: | Unfortunately, `xmlbuilder2` is slower than its predecessor mostly due to various validity checks of its full DOM implementation. It is still much faster than other DOM implementations tested though.
 Creating an XML document in chunks | :heavy_check_mark: | :x: | 
