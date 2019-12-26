@@ -361,8 +361,11 @@ and returns the parent element node.
 <summary><code><strong>ins</strong>(<code>target</code>: string, <code>content</code>: string)</code></summary>
 <br/>
 
+Creates a new processing instruction node with the given target and content, appends it to the list of child nodes
+and returns the parent element node.
+
 * `target` - instruction target
-* `content` - node content
+* `content` - node content (optional)
 
 ```js
 const { document } = require('xmlbuilder2');
@@ -374,6 +377,32 @@ console.log(root.end({ prettyPrint: true }));
 <?xml version="1.0"?>
 <root>
   <?bar version="13.0"?>
+</root>
+```
+
+</details>
+
+<details>
+<summary><code><strong>ins</strong>(<code>obj</code>: object)</code></summary>
+<br/>
+
+Creates new processing instructions from the key/value pairs of the given object, appends them to the list of child nodes
+and returns the parent element node.
+
+* `obj` - a JS object containing key/value pairs of processing instruction targets and values
+
+```js
+const { document } = require('xmlbuilder2');
+
+const root = document().ele("root")
+  .ins({ bar: 'version="13.0"', baz: 'public=true' });
+console.log(root.end({ prettyPrint: true }));
+```
+```xml
+<?xml version="1.0"?>
+<root>
+  <?bar version="13.0"?>
+  <?baz public=true?>
 </root>
 ```
 
