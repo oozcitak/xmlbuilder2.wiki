@@ -31,9 +31,10 @@ ___
   * [last](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#last)
   * [prev](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#prev)
   * [root](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#root)
-  * [traverseAncestors](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#traverseAncestors)
-  * [traverseChildren](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#traverseChildren)
-  * [traverseDescendants](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#traverseDescendants)
+  * [forEachAncestor](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachAncestor)
+  * [forEachAttribute](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachAttribute)
+  * [forEachChild](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachChild)
+  * [forEachDescendant](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachDescendant)
   * [up](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#up)
 ___
   * [end](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end)
