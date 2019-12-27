@@ -58,4 +58,7 @@ doc.root().ele("baz");
 
 console.log(doc.end({ prettyPrint: true }));
 ```
-which would result in the XML document at the top of this page. See [parsing](https://github.com/oozcitak/xmlbuilder2/wiki/Parsing) and [serialization](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization) pages in the wiki.
+which would result in the XML document at the top of this page. See the
+[convert](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#convert) function,
+[parsing](https://github.com/oozcitak/xmlbuilder2/wiki/Parsing) and 
+[serialization](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization) pages in the wiki.
