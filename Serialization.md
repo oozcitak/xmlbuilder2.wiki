@@ -49,9 +49,9 @@ which will result in the following JS object:
 
 ### XML String
 
-Similarly, the document can be serialized into an XML string by setting the `format` to `"text"`:
+Similarly, the document can be serialized into an XML string by setting the `format` to `"xml"`:
 ```js
-const serializedXML = doc.end({ format: "text", prettyPrint: true });
+const serializedXML = doc.end({ format: "xml", prettyPrint: true });
 ```
 which will result in the following string:
 ```xml
@@ -68,11 +68,11 @@ which will result in the following string:
   </hangar>
 </topgun>
 ```
-Here `prettyPrint` is an optional argument which indents the output string according to the depth of the XML tree. See the end of this page for different pretty printing settings. Also note that `"text"` is the default serialization format, hence can be omitted in this case.
+Here `prettyPrint` is an optional argument which indents the output string according to the depth of the XML tree. See the end of this page for different pretty printing settings. Also note that `"xml"` is the default serialization format, hence can be omitted in this case.
 
 ### JSON
 
-The document can also be serialized into a JSON string by setting the `format` to `"json"`:
+The document can be serialized into a JSON string by setting the `format` to `"json"`:
 ```js
 const jsonString = doc.end({ format: "json", prettyPrint: true });
 ```
