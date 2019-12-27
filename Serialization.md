@@ -19,6 +19,10 @@ const xmlString = `
 
 const doc = document(xmlString);
 ```
+XML documents are serialized by using the [`end`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end),
+[`toObject`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toObject) and
+[`toString`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toString) functions into
+different formats as explained below.
 
 ### JS Objects
 
