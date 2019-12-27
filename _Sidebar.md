@@ -13,6 +13,7 @@
 **API**
   * [document](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#document)
   * [fragment](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#fragment)
+  * [convert](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#convert)
 ___
   * [att](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#att)
   * [com](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#com)
