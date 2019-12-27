@@ -46,7 +46,7 @@ console.log(doc.end({ prettyPrint: true }));
 ```
 ___
 
-`xmlbuilder2` can also parse and serialize XML documents in different formats. For example:
+`xmlbuilder2` can parse and serialize XML documents in different formats. For example:
 ```js
 const { document } = require('xmlbuilder2');
 
@@ -58,7 +58,31 @@ doc.root().ele("baz");
 
 console.log(doc.end({ prettyPrint: true }));
 ```
-which would result in the XML document at the top of this page. See the
-[convert](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#convert) function,
+which would result in the XML document at the top of this page. See
 [parsing](https://github.com/oozcitak/xmlbuilder2/wiki/Parsing) and 
 [serialization](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization) pages in the wiki.
+
+___
+
+`xmlbuilder2` can convert between different formats. For example:
+```js
+const { convert } = require('xmlbuilder2');
+
+const xmlStr = '<root att="val"><foo/><bar>foobar</bar></foo></root>';
+
+const obj = convert(xmlStr, { format: "object" });
+console.log(obj);
+```
+```js
+{
+  root: {
+    "@att": "val",
+    "foo": {
+      "bar": "foobar"
+    }
+  }
+}
+```
+See the
+[convert](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#convert) 
+function in the wiki.
