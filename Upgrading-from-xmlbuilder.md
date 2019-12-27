@@ -118,7 +118,7 @@ const { document } = require('xmlbuilder2');
 const doc = document().ele("root", { att: "val" }).ele("foo").ele("bar").txt("foobar");
 
 // serialize as an XML document string
-doc.end({format: "text" }); // '<root att="val"><foo><bar>foobar</bar></foo></root>'
+doc.end({format: "xml" }); // '<root att="val"><foo><bar>foobar</bar></foo></root>'
 
 // serialize as a JS object
 doc.end({ format: "object"}); // { root: { '@att': 'val', foo: { bar: 'foobar' } } }
