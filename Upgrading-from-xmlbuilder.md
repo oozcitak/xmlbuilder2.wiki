@@ -60,6 +60,11 @@ const root = builder.create("root").ele({ "#cdata": "value" });
 // equivalent code in xmlbuilder2
 const { document } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "$": "value" });
+// or alternatively override the converter string
+// note that we also override the text converter
+// since it also begins with '#'
+const root = document({ convert: { text: '#text', cdata: '#cdata' } })
+  .ele("root").ele({ "#cdata": "value" });
 ```
 
 #### JS object conversion syntax of comment nodes is changed
@@ -73,6 +78,24 @@ const root = builder.create("root").ele({ "#comment": "value" });
 // equivalent code in xmlbuilder2
 const { document } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "!": "value" });
+// or alternatively override the converter string
+// note that we also override the text converter
+// since it also begins with '#'
+const root = document({ convert: { text: '#text', comment: '#comment' } })
+  .ele("root").ele({ "#comment": "value" });
+```
+
+#### output format setting `pretty` is changed to `prettyPrint`
+
+The `pretty` setting in `end` function is renamed to `prettyPrint` in `xmlbuilder2`.
+
+```js
+const xmlbuilder = require("xmlbuilder");
+const xml = builder.create("root").ele("foo").end({ pretty: true });
+
+// equivalent code in xmlbuilder2
+const { document } = require("xmlbuilder2");
+const xml = document().ele("root").ele("foo").end({ prettyPrint: true });
 ```
 
 #### `importDocument` function is renamed to `import`
