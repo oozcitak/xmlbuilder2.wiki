@@ -1,6 +1,6 @@
-There are two functions exported by `xmlbuilder2` which are typically imported with:
+There are three functions exported by `xmlbuilder2` which are typically imported with:
 ```js
-const { document, fragment } = require('xmlbuilder2');
+const { document, fragment, convert } = require('xmlbuilder2');
 ```
 
 ### document
@@ -179,6 +179,109 @@ console.log(frag.end({ prettyPrint: true }));
 ```
 ```xml
 <node/>
+```
+
+</details>
+
+___
+
+### convert
+The `convert` function converts an XML document into a given format. See
+[builder options](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Options)
+and [serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings)
+for the options arguments. The input of the `convert` function should be a string containing an XML 
+document in either XML or JSON format or a JS object representing XML nodes.
+
+<details>
+<summary><code><strong>convert</strong>(<code>builderOptions</code>: object, <code>contents</code>: string | object, <code>convertOptions</code>: object)</code></summary>
+<br/>
+
+Converts an XML document by parsing the `contents` argument with the given 
+`builderOptions` and returns the result formatted with the given `convertOptions`.
+
+* `builderOptions` - builder options
+* `contents` - a string containing an XML document in either XML or JSON format or a JS object representing nodes to insert
+* `convertOptions` - conversion options
+
+```js
+const { convert } = require('xmlbuilder2');
+
+const obj = convert({ version: "1.1" }, '<root><node/></root>', { format: "object" });
+console.log(obj);
+```
+```js
+{ root:
+  node: { }
+}
+```
+
+</details>
+
+<details>
+<summary><code><strong>convert</strong>(<code>contents</code>: string | object, <code>convertOptions</code>: object)</code></summary>
+<br/>
+
+Converts an XML document by parsing the `contents` argument with the default 
+builder options and returns the result formatted with the given `convertOptions`.
+
+* `contents` - a string containing an XML document in either XML or JSON format or a JS object representing nodes to insert
+* `convertOptions` - conversion options
+
+```js
+const { convert } = require('xmlbuilder2');
+
+const obj = convert('<root><node/></root>', { format: "object" });
+console.log(obj);
+```
+```js
+{ root:
+  node: { }
+}
+```
+
+</details>
+
+<details>
+<summary><code><strong>convert</strong>(<code>builderOptions</code>: object, <code>contents</code>: string | object)</code></summary>
+<br/>
+
+Converts an XML document into the default output format by parsing the `contents` 
+argument with the given `builderOptions` and returns the result.
+The default output format is `"xml"` which returns an XML document string.
+
+* `builderOptions` - builder options
+* `contents` - a string containing an XML document in either XML or JSON format or a JS object representing nodes to insert
+
+```js
+const { convert } = require('xmlbuilder2');
+
+const xml = convert({ version: "1.1" }, { root: { node: { } });
+console.log(xml);
+```
+```xml
+<?xml version="1.1"?><root><node/></root>
+```
+
+</details>
+
+<details>
+<summary><code><strong>convert</strong>(<code>contents</code>: string | object)</code></summary>
+<br/>
+
+Converts an XML document into the default output format by parsing the `contents` 
+argument with the default builder options and returns the result.
+The default output format is `"xml"` which returns an XML document string.
+
+* `contents` - a string containing an XML document in either XML or JSON format or a JS object representing nodes to insert
+
+```js
+const { convert } = require('xmlbuilder2');
+
+const xml = convert({ root: { node: { } });
+console.log(xml);
+```
+```xml
+<?xml version="1.0"?><root><node/></root>
 ```
 
 </details>
