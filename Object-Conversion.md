@@ -97,7 +97,7 @@ ___
 
 #### text
 
-Converts its value to a text node if is a string, otherwise expands its value under its parent element node. Defaults to `"#"`.
+Converts its value to a text node if it is a string, otherwise expands its value under its parent element node. Defaults to `"#"`.
 ```js
 obj = { monologue: {
   '#': 'Talk to me Goose!',
