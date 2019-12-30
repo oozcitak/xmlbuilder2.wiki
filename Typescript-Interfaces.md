@@ -14,13 +14,13 @@ const node = document().ele('root').ele('node');
 const text = node.as.text; // error
 ```
 The `as` property can expose the following DOM interfaces:
-  * node: DOM Node Interface
-  * document: DOM Document Interface
-  * documentType: DOM DocumentType Interface
-  * documentFragment: DOM DocumentFragment Interface
-  * attr: DOM Attr Interface
-  * text: DOM Text Interface
-  * cdataSection: DOM CDATASection Interface
-  * comment: DOM Comment Interface
-  * processingInstruction: DOM ProcessingInstruction Interface
-  * element: DOM Element Interface
+  * node: [DOM Node](https://dom.spec.whatwg.org/#interface-node) Interface
+  * document: [DOM Document](https://dom.spec.whatwg.org/#document) Interface
+  * documentType: [DOM DocumentType](https://dom.spec.whatwg.org/#documenttype) Interface
+  * documentFragment: [DOM DocumentFragment](https://dom.spec.whatwg.org/#documentfragment) Interface
+  * attr: [DOM Attr](https://dom.spec.whatwg.org/#interface-attr) Interface
+  * text: [DOM Text](https://dom.spec.whatwg.org/#text) Interface
+  * cdataSection: [DOM CDATASection](https://dom.spec.whatwg.org/#cdatasection) Interface
+  * comment: [DOM Comment](https://dom.spec.whatwg.org/#comment) Interface
+  * processingInstruction: [DOM ProcessingInstruction](https://dom.spec.whatwg.org/#processinginstruction) Interface
+  * element: [DOM Element](https://dom.spec.whatwg.org/#element) Interface
