@@ -446,9 +446,6 @@ Returns the parent element node.
 * `namespace` - namespace URI
 * `name` - attribute name or an array of attribute names to remove
 
-
-const root = document().ele("root").att("http://example.com/ns1", "att", "val");
-
 ```js
 const { document } = require('xmlbuilder2');
 
