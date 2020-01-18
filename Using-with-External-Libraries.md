@@ -9,7 +9,7 @@ const { document } = require('xmlbuilder2');
 const { select } = require('xpath');
 
 const doc = document("<book><title>The Book</title></book>");
-const nodes = select("//title", doc);
+const nodes = select("//title", doc.as.document);
 
 console.log(nodes[0].localName); // "title"
 console.log(nodes[0].firstChild.data); // "The Book"
@@ -22,7 +22,7 @@ const { document } = require('xmlbuilder2');
 const { select } = require('xpath');
 
 const doc = document("<book><title xmlns='myns'>Harry Potter</title></book>")
-const node = select("//*[local-name(.)='title' and namespace-uri(.)='myns']", doc)
+const node = select("//*[local-name(.)='title' and namespace-uri(.)='myns']", doc.as.document)
     
 console.log(node[0].namespaceURI); // "myns"
 ```
