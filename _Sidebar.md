@@ -6,7 +6,7 @@
   * [Namespaces](https://github.com/oozcitak/xmlbuilder2/wiki/Namespaces)
   * [Parsing](https://github.com/oozcitak/xmlbuilder2/wiki/Parsing)
   * [Serialization](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization)
-  * [Typescript Interfaces](https://github.com/oozcitak/xmlbuilder2/wiki/Typescript-Interfaces)
+  * [DOM Interfaces](https://github.com/oozcitak/xmlbuilder2/wiki/DOM-Interfaces)
   * [Using with External Libraries](https://github.com/oozcitak/xmlbuilder2/wiki/Using-with-External-Libraries)
   * [Upgrading from xmlbuilder](https://github.com/oozcitak/xmlbuilder2/wiki/Upgrading-from-xmlbuilder)
 
