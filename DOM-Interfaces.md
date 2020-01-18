@@ -1,4 +1,4 @@
-`xmlbuilder2` works on top of a DOM implementation. Each node created by `xmlbuilder2` is actually a DOM node. However, the exported type definitions do not include the DOM interfaces to keep the intellisense list clean when the library is used in a TypeScript project. If required, DOM interfaces can be accessed with the `as` property of nodes. For example:
+`xmlbuilder2` works on top of a DOM implementation. Each node created by `xmlbuilder2` is a DOM node. If required, DOM interfaces can be accessed with the `as` property of nodes. For example:
 
 ```js
 const { document } = require('xmlbuilder2');
