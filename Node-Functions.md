@@ -659,47 +659,6 @@ const root = child.up();
 
 ## Iteration
 
-###  forEachAncestor
-
-Applies a callback function to ancestor nodes of the current node. Ancestor nodes
-are visited in reverse tree order. Returns the current node.
-
-<details>
-<summary><code><strong>forEachAncestor</strong>(<code>callback</code>: (node: XMLBuilderNode) => void, <code>thisArg</code>?: any)</code></summary>
-<br/>
-
-* `callback` - a callback function which receives each ancestor node as its single argument
-* `thisArg` - value to use as this when executing callback (optional)
-
-For example, for the following tree:
-```
-     (document node)
-     |
-     a (root node)
-    / \
-   b   c
-  / \
- d   e
-```
-```js
-const { document } = require('xmlbuilder2');
-
-const root = document().ele("a");
-root.ele("b")
-      .ele("d")
-      .ele("e")
-    .up()
-    .ele("c");
-const eNode = root.first().last();
-let names = [];
-eNode.forEachAncestor(n => names.push(n.nodeName));
-console.log(names); // ["b", "a", "#document"]
-```
-
-</details>
-
-___
-
 ###  forEachAttribute
 
 Applies a callback function to attribute nodes of the current element node.
@@ -752,47 +711,6 @@ console.log(names); // ["a", "b", "c"]
 ```
 
 </details>
-
-___
-
-###  forEachDescendant
-
-Applies a callback function to descendant nodes of the current node. Descendant
-nodes are visited in tree order. Returns the current node.
-
-<details>
-<summary><code><strong>forEachDescendant</strong>(<code>callback</code>: (node: XMLBuilderNode) => void, <code>thisArg</code>?: any)</code></summary>
-<br/>
-
-* `callback` - a callback function which receives each descendant node as its single argument
-* `thisArg` - value to use as this when executing callback (optional)
-
-For example, for the following tree:
-```
-     (document node)
-     |
-     a (root node)
-    / \
-   b   c
-  / \
- d   e
-```
-```js
-const { document } = require('xmlbuilder2');
-
-const root = document().ele("a");
-root.ele("b")
-      .ele("d")
-      .ele("e")
-    .up()
-    .ele("c");
-let names = [];
-root.forEachDescendant(n => names.push(n.nodeName));
-console.log(names); // ["b", "d", "e", "c]
-```
-
-</details>
-
 
 ## Conversion
 
