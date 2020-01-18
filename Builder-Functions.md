@@ -286,5 +286,7 @@ console.log(xml);
 
 </details>
 
+___
+
 ### builder
 The `builder` function wraps an existing DOM node and returns a builder object.
