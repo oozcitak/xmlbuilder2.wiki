@@ -1,6 +1,6 @@
-There are three functions exported by `xmlbuilder2` which are typically imported with:
+There are four functions exported by `xmlbuilder2` which are typically imported with:
 ```js
-const { document, fragment, convert } = require('xmlbuilder2');
+const { document, fragment, convert, builder } = require('xmlbuilder2');
 ```
 
 ### document
@@ -285,3 +285,6 @@ console.log(xml);
 ```
 
 </details>
+
+### builder
+The `builder` function wraps an existing DOM node and returns a builder object.
