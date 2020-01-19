@@ -300,6 +300,23 @@ Wraps an existing DOM node with the given `options` and returns a builder object
 * `options` - builder options
 * `node` - a DOM node
 
+```js
+const { builder } = require('xmlbuilder2');
+
+const node = document.createElement("node");
+
+const xml = builder({ version: "1.0" }, node)
+  .ele("child")
+  .end({ prettyPrint: true });
+
+console.log(xml);
+```
+```xml
+<node>
+  <child/>
+</node>
+```
+
 </details>
 
 <details>
@@ -309,5 +326,22 @@ Wraps an existing DOM node with the given `options` and returns a builder object
 Wraps an existing DOM node with the default options and returns a builder object.
 
 * `node` - a DOM node
+
+```js
+const { builder } = require('xmlbuilder2');
+
+const node = document.createElement("node");
+
+const xml = builder(node)
+  .ele("child")
+  .end({ prettyPrint: true });
+
+console.log(xml);
+```
+```xml
+<node>
+  <child/>
+</node>
+```
 
 </details>
