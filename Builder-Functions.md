@@ -290,3 +290,24 @@ ___
 
 ### builder
 The `builder` function wraps an existing DOM node and returns a builder object.
+
+<details>
+<summary><code><strong>builder</strong>(<code>options</code>: object, <code>node</code>: Node)</code></summary>
+<br/>
+
+Wraps an existing DOM node with the given `options` and returns a builder object.
+
+* `options` - builder options
+* `node` - a DOM node
+
+</details>
+
+<details>
+<summary><code><strong>builder</strong>(<code>node</code>: Node)</code></summary>
+<br/>
+
+Wraps an existing DOM node with the default options and returns a builder object.
+
+* `node` - a DOM node
+
+</details>
