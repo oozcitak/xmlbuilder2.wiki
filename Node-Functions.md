@@ -678,7 +678,7 @@ const root = document().ele("root")
   .att({ "att1": "val1", "att2": "val2", "att3": "val3" });
 
 let names = [];
-root.forEachAttribute(n => names.push(n.nodeName));
+root.forEachAttribute(n => names.push(n.as.attr.nodeName));
 console.log(names); // ["att1", "att2", "att3"]
 ```
 
@@ -706,7 +706,7 @@ root.ele("a").up()
     .ele("b").up()
     .ele("c").up();
 let names = [];
-root.forEachChild(n => names.push(n.nodeName));
+root.forEachChild(n => names.push(n.as.node.nodeName));
 console.log(names); // ["a", "b", "c"]
 ```
 
