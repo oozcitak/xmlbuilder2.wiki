@@ -13,12 +13,12 @@ can be created with:
 const { document } = require('xmlbuilder2');
 
 const doc = document({ version: "1.0" })
-.ele("root", { att: "val" })
-  .ele("foo")
-    .ele("bar").txt("foobar").up()
-  .up()
-  .ele("baz")
-.doc()
+  .ele("root", { att: "val" })
+    .ele("foo")
+      .ele("bar").txt("foobar").up()
+    .up()
+    .ele("baz")
+    .doc();
 
 console.log(doc.end({ prettyPrint: true }));
 ```
@@ -35,10 +35,10 @@ const { document } = require('xmlbuilder2');
 const doc = document({ version: "1.0" }, {
   root: {
     "@att": "val",
-    "foo": {
-      "bar": "foobar"
+    foo: {
+      bar: "foobar"
     },
-    "baz": {}
+    baz: {}
   }
 });
 
