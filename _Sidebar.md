@@ -35,8 +35,14 @@ ___
   * [root](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#root)
   * [up](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#up)
 ___
-  * [forEachAttribute](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachAttribute)
-  * [forEachChild](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#forEachChild)
+  * [each](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#each)
+  * [map](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#map)
+  * [reduce](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#reduce)
+  * [find](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#find)
+  * [filter](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#filter)
+  * [every](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#every)
+  * [some](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#some)
+  * [toArray](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toArray)
 ___
   * [end](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end)
   * [toObject](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toObject)
