@@ -217,5 +217,5 @@ Parsing JS objects | :heavy_check_mark: | :heavy_check_mark: |
 Parsing XML strings | :x: | :heavy_check_mark: | 
 Serializing into JS objects | :x: | :heavy_check_mark: | 
 Serializing into XML strings | :heavy_check_mark: | :heavy_check_mark: | 
-Speed | :+1::+1::+1: | :+1: | Unfortunately, `xmlbuilder2` is slower than its predecessor mostly due to various validity checks of its full DOM implementation.
+Performance | :heavy_check_mark: | :heavy_check_mark: | `xmlbuilder2` is 10-40% slower for some operations due to various validity checks of its full DOM implementation.
 Creating an XML document in chunks | :heavy_check_mark: | :x: | 
