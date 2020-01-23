@@ -885,7 +885,7 @@ object. See
 [serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings)
 page for the settings object used by these functions.
 
-_Note:_ `end` function converts the **entire** XML document, 
+**Note:** `end` function converts the **entire** XML document, 
 where `toString` and `toObject` functions convert only the node they are called with.
 
 ###  end
