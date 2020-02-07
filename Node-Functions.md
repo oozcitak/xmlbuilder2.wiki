@@ -1,4 +1,4 @@
-Once a document or document fragment node is created with `document` or
+Once a document or document fragment node is created with `create` or
 `fragment` functions, further nodes can be created and inserted into the XML
 tree using the following functions which are defined on XML nodes.
 
@@ -22,9 +22,9 @@ will be created.
 * `value` - attribute value
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").att("http://example.com/ns1", "att", "val");
+const root = create().ele("root").att("http://example.com/ns1", "att", "val");
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -46,9 +46,9 @@ will be updated, otherwise a new attribute will be created.
 * `value` - attribute value
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").att("att", "val");
+const root = create().ele("root").att("att", "val");
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -68,9 +68,9 @@ returns the parent element node.
 * `obj` - a JS object containing element attributes and values
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").att({ "att1": "val1", "att2": "val2" });
+const root = create().ele("root").att({ "att1": "val1", "att2": "val2" });
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -94,9 +94,9 @@ the parent element node.
 * `content` - node content
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").com("val");
+const root = create().ele("root").com("val");
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -122,9 +122,9 @@ the parent element node.
 * `content` - node content
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").dat("val");
+const root = create().ele("root").dat("val");
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -152,9 +152,9 @@ Creates or updates the XML declaration and returns the current node.
   * `standalone` - standalone document declaration: `true` or `false`. No standalone document declaration will be produced if omitted.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").dec({ "encoding": "UTF-8", standalone: true });
+const root = create().ele("root").dec({ "encoding": "UTF-8", standalone: true });
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -183,9 +183,9 @@ Creates a new DocType node and inserts it into the document.
   * `sysID` - system identifier of the DTD (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("HTML").dtd({ 
+const root = create().ele("HTML").dtd({ 
   pubID: "-//W3C//DTD HTML 4.01//EN",
   sysID: "http://www.w3.org/TR/html4/strict.dtd"} );
 console.log(root.end({ prettyPrint: true }));
@@ -220,9 +220,9 @@ attributes and returns it.
 * `attributes` - a JS object containing key/value pairs of element attributes (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const child = document().ele("root").ele("http://example.com/ns1", "child", {
+const child = create().ele("root").ele("http://example.com/ns1", "child", {
   "att": "val"
 });
 console.log(child.end({ prettyPrint: true }));
@@ -247,9 +247,9 @@ it.
 * `attributes` - a JS object containing key/value pairs of element attributes (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const child = document().ele("root").ele("child", { "att": "val" });
+const child = create().ele("root").ele("child", { "att": "val" });
 console.log(child.end({ prettyPrint: true }));
 ```
 ```xml
@@ -273,9 +273,9 @@ page for details.
 * `contents` - a JS object representing nodes to insert or a string containing an XML document in either XML or JSON format
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const baz = document().ele("root").ele({
+const baz = create().ele("root").ele({
   foo: {
      bar: "foobar"
   },
@@ -296,7 +296,7 @@ console.log(baz.end({ prettyPrint: true }));
 If the `contents` argument contains an XML or JSON string, `ele` parses
 the string and creates new nodes under the current node.
 ```js
-const doc = document().ele("root")
+const doc = create().ele("root")
   .ele("<foo><bar>foobar</bar></foo>")
   .doc();
 console.log(doc.end({ prettyPrint: true }));
@@ -332,9 +332,9 @@ imported.
 * `node` - the node to import
 
 ```js
-import { document, fragment } from "xmlbuilder2";
+import { create, fragment } from "xmlbuilder2";
 
-const root = document().ele("root");
+const root = create().ele("root");
 const frag = fragment().ele("node1").up().ele("node2").up();
 root.import(frag);
 console.log(root.end({ prettyPrint: true }));
@@ -367,9 +367,9 @@ and returns the parent element node.
 * `content` - node content (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").ins('bar', 'version="13.0"');
+const root = create().ele("root").ins('bar', 'version="13.0"');
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -391,9 +391,9 @@ and returns the parent element node.
 * `obj` - a JS object containing key/value pairs of processing instruction targets and values
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root")
+const root = create().ele("root")
   .ins({ bar: 'version="13.0"', baz: 'public=true' });
 console.log(root.end({ prettyPrint: true }));
 ```
@@ -418,9 +418,9 @@ Removes a node from the XML document and returns its parent element node.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").ele("foo").remove();
+const root = create().ele("root").ele("foo").remove();
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -447,9 +447,9 @@ Returns the parent element node.
 * `name` - attribute name or an array of attribute names to remove
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root")
+const root = create().ele("root")
   .att("http://example.com/ns1", "att", "val");
   .att({ "att1": "val1", "att2": "val2", "att3": "val3" })
   .removeAtt("http://example.com/ns1", "att");
@@ -471,9 +471,9 @@ Removes an attribute or a list of attributes and returns the parent element node
 * `name` - attribute name or an array of attribute names to remove
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root")
+const root = create().ele("root")
   .att({ "att1": "val1", "att2": "val2", "att3": "val3" })
   .removeAtt(["att1", "att3"]);
 console.log(root.end({ prettyPrint: true }));
@@ -499,9 +499,9 @@ the parent element node.
 * `content` - node content
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root").txt("val");
+const root = create().ele("root").txt("val");
 console.log(root.end({ prettyPrint: true }));
 ```
 ```xml
@@ -523,9 +523,9 @@ Returns the document node. `doc` can be called from anywhere in the document.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 const doc = root.doc();
 ```
 
@@ -542,9 +542,9 @@ Returns the first child node.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root")
+const root = create().ele("root")
   .ele("node1").up()
   .ele("node2").up();
 const node1 = root.first();
@@ -563,9 +563,9 @@ Returns the last child node.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root")
+const root = create().ele("root")
   .ele("node1").up()
   .ele("node2").up();
 const node2 = root.last();
@@ -584,9 +584,9 @@ Returns the next sibling node.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root")
+const root = create().ele("root")
   .ele("node1").up()
   .ele("node2").up();
 const node1 = root.first();
@@ -606,9 +606,9 @@ Returns the previous sibling node.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root")
+const root = create().ele("root")
   .ele("node1").up()
   .ele("node2").up();
 const node2 = root.last();
@@ -629,9 +629,9 @@ the XML document. `root` can be called from anywhere in the document.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const grandChild = document().ele("root").ele("child").ele("grandchild");
+const grandChild = create().ele("root").ele("child").ele("grandchild");
 const root = grandchild.root();
 ```
 
@@ -648,9 +648,9 @@ Returns the parent element node.
 <br/>
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const grandChild = document().ele("root").ele("child").ele("grandchild");
+const grandChild = create().ele("root").ele("child").ele("grandchild");
 const child = grandchild.up();
 const root = child.up();
 ```
@@ -674,9 +674,9 @@ current node.
 * `thisArg` - value to use as this when executing callback (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("a").up()
     .ele("b").up()
     .ele("c").up();
@@ -703,9 +703,9 @@ Produces an array of values by transforming each child node with the given callb
 * `thisArg` - value to use as this when executing callback (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("a").up()
     .ele("b").up()
     .ele("c").up();
@@ -732,9 +732,9 @@ Reduces child nodes into a single value by applying the given callback function.
 * `thisArg` - value to use as this when executing callback (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("a").up()
     .ele("b").up()
     .ele("c").up();
@@ -760,9 +760,9 @@ Returns the first child node satisfying the given predicate, or `undefined` if t
 * `thisArg` - value to use as this when executing callback (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("a").up()
     .ele("b").up()
     .ele("c").up();
@@ -788,9 +788,9 @@ Produces an array of child nodes which pass the given predicate test.
 * `thisArg` - value to use as this when executing callback (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("node1").up()
     .txt("text")
     .ele("node2").up()
@@ -816,9 +816,9 @@ Returns `true` if all child nodes pass the given predicate test.
 * `thisArg` - value to use as this when executing callback (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("node1").up()
     .ele("node2").up()
 root.every(n => n.node.nodeName.startsWith("n")); // true
@@ -842,9 +842,9 @@ Returns `true` if any of the child nodes pass the given predicate test.
 * `thisArg` - value to use as this when executing callback (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("node1").up()
     .ele("child").up()
     .ele("node2").up()
@@ -867,9 +867,9 @@ Produces an array of child nodes.
 * `recursive` - whether to visit all descendant nodes in tree-order or only the immediate child nodes (optional)
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("root");
+const root = create().ele("root");
 root.ele("a").up()
     .ele("b").up()
     .ele("c").up()
@@ -900,9 +900,9 @@ can be called from anywhere in the document.
 * `options` - serialization options
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const doc = document()
+const doc = create()
   .ele("root", { "att", "val" })
     .ele("foo")
       .ele("bar").txt("foobar")
@@ -936,9 +936,9 @@ Converts the node into its object representation.
 * `options` - serialization options
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const doc = document()
+const doc = create()
   .ele("root", { "att", "val" })
     .ele("foo")
       .ele("bar").txt("foobar")
@@ -971,9 +971,9 @@ Converts the node into its string representation.
 * `options` - serialization options
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const doc = document()
+const doc = create()
   .ele("root", { "att", "val" })
     .ele("foo")
       .ele("bar").txt("foobar")
