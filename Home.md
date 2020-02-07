@@ -10,9 +10,9 @@
 ```
 can be created with:
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const doc = document({ version: "1.0" })
+const doc = create({ version: "1.0" })
   .ele("root", { att: "val" })
     .ele("foo")
       .ele("bar").txt("foobar").up()
@@ -22,7 +22,7 @@ const doc = document({ version: "1.0" })
 
 console.log(doc.end({ prettyPrint: true }));
 ```
-`document` function is exported by the module, and it creates and returns a blank XML document node, `ele` function creates and returns an element node and `up` function returns its parent element node. You can think of `up` as the closing tag of its element node. `doc` function returns the document node of the XML document. Finally, the `end` function converts the XML document into its string representation. `end` can convert into other formats as explained [here](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization).
+`create` function is exported by the module, and it creates and returns a blank XML document node, `ele` function creates and returns an element node and `up` function returns its parent element node. You can think of `up` as the closing tag of its element node. `doc` function returns the document node of the XML document. Finally, the `end` function converts the XML document into its string representation. `end` can convert into other formats as explained [here](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization).
 
 **Note:** You may have noticed that the `up` calls for the `"baz"` and `"root"` elements were omitted in the above example. This is possible because the `doc` function can be called from anywhere in the document tree. The same is true for the `root` function; it returns the root element node and be called from anywhere in the document.
 
@@ -30,9 +30,9 @@ ___
 
 A nested JS object can also be thought of as a tree (although with the restriction that its keys should be unique) so `xmlbuilder2` also supports converting to/from JS objects into XML nodes. The same example with JS objects becomes:
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const doc = document({ version: "1.0" }, {
+const doc = create({ version: "1.0" }, {
   root: {
     "@att": "val",
     foo: {
@@ -48,11 +48,11 @@ ___
 
 `xmlbuilder2` can parse and serialize XML documents in different formats. For example:
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const xmlStr = '<root att="val"><foo/><bar>foobar</bar></foo></root>';
 
-const doc = document(xmlStr);
+const doc = create(xmlStr);
 // append a "baz" element to the root node of the document
 doc.root().ele("baz");
 
