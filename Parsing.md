@@ -1,11 +1,11 @@
-`xmlbuilder2` can create an XML document by parsing a number of different formats. Parsers are transparently used by the `document` and `fragment` functions exported by the module.
+`xmlbuilder2` can create an XML document by parsing a number of different formats. Parsers are transparently used by the `create` and `fragment` functions exported by the module.
 
 ### JS Objects
 
 JS objects are expanded by creating child element nodes from object keys.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const obj = {
   topgun: {
@@ -22,7 +22,7 @@ const obj = {
   }
 }
 
-const doc = document(obj);
+const doc = create(obj);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
 ```
@@ -48,7 +48,7 @@ will result in:
 A string containing the serialization of an XML document is parsed into an XML document tree.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const serializedXML = `
 <topgun>
@@ -63,7 +63,7 @@ const serializedXML = `
   </hangar>
 </topgun>`;
 
-const doc = document(serializedXML);
+const doc = create(serializedXML);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
 ```
@@ -74,7 +74,7 @@ This will result in the same XML document given above.
 JSON strings representing the XML document tree are expanded by creating child element nodes from object keys.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const jsonString = `{
   "topgun": {
@@ -91,7 +91,7 @@ const jsonString = `{
   }
 }`
 
-const doc = document(jsonString);
+const doc = create(jsonString);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
 ```
@@ -102,7 +102,7 @@ This will result in the same XML document given above.
 In addition to plain JS objects, ES6 maps are also converted into XML nodes.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const pilots = new Map();
 pilots.set("pilot", [
@@ -121,7 +121,7 @@ topgun.set("hangar", hangar);
 const obj = new Map();
 obj.set("topgun", topgun);
 
-const doc = document(obj);
+const doc = create(obj);
 const xml = doc.end({ prettyPrint: true });
 console.log(xml);
 ```
