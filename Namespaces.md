@@ -4,10 +4,10 @@ Following examples are adopted from [Martin Honnen's blog](https://blogs.msmvps.
 
 A default namespace declaration attribute can be specified as follows:
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const ns1 = 'http://example.com/ns1';
-const doc = document()
+const doc = create()
   .ele(ns1, 'root')
     .ele('foo').txt('bar').doc();
 
@@ -22,12 +22,12 @@ which would result in the following:
 
 A namespace declaration attribute can be specified as follows:
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const ns1 = 'http://example.com/ns1'
 const xsi = 'http://www.w3.org/2001/XMLSchema-instance'
 
-const doc = document().ele(ns1, 'root', {
+const doc = create().ele(ns1, 'root', {
   "xmlns:xsi": xsi,
   "xsi:schemaLocation": "http://example.com/n1 schema.xsd" })
   .ele('foo').txt('bar').doc()
@@ -47,12 +47,12 @@ which would result in the following:
 
 An element with a namespace declaration can be specified as follows:
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const svgNs = 'http://www.w3.org/2000/svg'
 const xlinkNs = 'http://www.w3.org/1999/xlink'
 
-const doc = document()
+const doc = create()
   .ele(svgNs, 'svg', { "xmlns:xlink": xlinkNs })
   .ele('script', { type: "text/ecmascript", "xlink:href": "foo.js" })
   .doc()
@@ -70,10 +70,10 @@ which would result in the following:
 
 An attribute with a namespace declaration can be specified as follows:
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const ns1 = 'http://example.com/ns1'
-const doc = document()
+const doc = create()
   .ele('root').att(ns1, 'att', 'val').doc()
 
 const xmlString = doc.end({ headless: true, prettyPrint: true });
