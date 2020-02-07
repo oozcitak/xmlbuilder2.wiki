@@ -1,7 +1,7 @@
 `xmlbuilder2` can serialize an XML document into a number of different formats by using the `end` function. Examples on this page work on the XML document representation below stored in the variable `doc`:
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 const xmlString = `
 <?xml version="1.0"?>
@@ -17,7 +17,7 @@ const xmlString = `
   </hangar>
 </topgun>`;
 
-const doc = document(xmlString);
+const doc = create(xmlString);
 ```
 XML documents are serialized by using the [`end`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end),
 [`toObject`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toObject) and
@@ -151,6 +151,3 @@ In addition to `format` there are a number of settings for customizing the outpu
 * `allowEmptyTags` - Produces closing tags for empty element nodes. With this option set to `true`, closing tags will be produced for element nodes without child nodes, e.g. `<node></node>`. Otherwise, empty element nodes will be self-closed, e.g. `<node/>`. Defaults to `false`.
 * `indentTextOnlyNodes` - Indents contents of text-only element nodes. Defaults to `false` which keeps a text node on the same line with its containing element node, e.g. `<node>some text</node>`. Otherwise, it will be printed on a new line. **Note:** Element nodes with mixed content are always indented regardless of this setting.
 * `spaceBeforeSlash` - Inserts a space character before the slash character of self-closing tags. With this options set to `true`, a space character will be inserted before the slash character of self-closing tags, e.g. `<node />`. Defaults to `false`.
-
-
-
