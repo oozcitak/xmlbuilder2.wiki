@@ -1,12 +1,12 @@
 `xmlbuilder2` can convert JS objects into XML nodes. Each key/value pair of a JS object is converted into an element node, where object key becomes the node name and object value becomes the node contents.
 
 ```js
-import { document } from "xmlbuilder";
+import { create } from "xmlbuilder";
 
 const obj = {
   root: "text"
 };
-const doc = document().ele(obj);
+const doc = create().ele(obj);
 console.log(doc.end({ prettyPrint: true }));
 ```
 ```xml
@@ -15,7 +15,7 @@ console.log(doc.end({ prettyPrint: true }));
 ```
 If the object value is another JS object, it will be recursively converted into nodes.
 ```js
-import { document } from "xmlbuilder";
+import { create } from "xmlbuilder";
 
 const obj = {
   root: {
@@ -24,7 +24,7 @@ const obj = {
     }
   }
 };
-const doc = document().ele(obj);
+const doc = create().ele(obj);
 console.log(doc.end({ prettyPrint: true }));
 ```
 ```xml
@@ -37,7 +37,7 @@ console.log(doc.end({ prettyPrint: true }));
 ```
 If the object value is an array, each array item will be converted into a child node. In that case, name of the child nodes will be the object key.
 ```js
-import { document } from "xmlbuilder";
+import { create } from "xmlbuilder";
 
 const obj = {
   root: {
@@ -48,7 +48,7 @@ const obj = {
     ]
   }
 };
-const doc = document().ele(obj);
+const doc = create().ele(obj);
 console.log(doc.end({ prettyPrint: true }));
 ```
 ```xml
