@@ -18,22 +18,22 @@ const root = builder.create("root");
 select("//root", doc);
 
 // equivalent code in xmlbuilder2
-const { document } = require("xmlbuilder2");
-const root = document().ele("root");
+const { create } = require("xmlbuilder2");
+const root = create().ele("root");
 select("//root", doc.node);
 ```
 
-#### `create` and `begin` functions are replaced by `document`
+#### `create` and `begin` functions are replaced by `create`
 
-`xmlbuilder` exports two functions for creating a new XML document: `create` and `begin`. `create` creates a document with a root element node and returns this node and `begin` creates and returns an empty XML document. In `xmlbuilder2` there is a single `document` function which creates an empty XML document and returns the document node.
+`xmlbuilder` exports two functions for creating a new XML document: `create` and `begin`. `create` creates a document with a root element node and returns this node and `begin` creates and returns an empty XML document. In `xmlbuilder2` there is a single `create` function which creates an empty XML document and returns the document node.
 
 ```js
 const xmlbuilder = require("xmlbuilder");
 const root = builder.create("root");
 
 // equivalent code in xmlbuilder2
-const { document } = require("xmlbuilder2");
-const root = document().ele("root");
+const { create } = require("xmlbuilder2");
+const root = create().ele("root");
 ```
 
 #### `begin` with callback is removed
@@ -49,8 +49,8 @@ const xmlbuilder = require("xmlbuilder");
 const root = builder.begin().ele("root", { att: "val" }, "text node");
 
 // equivalent code in xmlbuilder2
-const { document } = require("xmlbuilder2");
-const root = document().ele("root", { att: "val" }).txt("text node");
+const { create } = require("xmlbuilder2");
+const root = create().ele("root", { att: "val" }).txt("text node");
 ```
 
 #### raw text nodes are removed
@@ -66,8 +66,8 @@ const xmlbuilder = require("xmlbuilder");
 const root = builder.create("root").ele({ "?target": "content" });
 
 // equivalent code in xmlbuilder2
-const { document } = require("xmlbuilder2");
-const root = document().ele("root").ele({ "?": "target content" });
+const { create } = require("xmlbuilder2");
+const root = create().ele("root").ele({ "?": "target content" });
 ```
 
 #### JS object conversion syntax of CDATA section nodes is changed
@@ -79,12 +79,12 @@ const xmlbuilder = require("xmlbuilder");
 const root = builder.create("root").ele({ "#cdata": "value" });
 
 // equivalent code in xmlbuilder2
-const { document } = require("xmlbuilder2");
-const root = document().ele("root").ele({ "$": "value" });
+const { create } = require("xmlbuilder2");
+const root = create().ele("root").ele({ "$": "value" });
 // or alternatively override the converter string
 // note that we also override the text converter
 // since it also begins with '#'
-const root = document({ convert: { text: '#text', cdata: '#cdata' } })
+const root = create({ convert: { text: '#text', cdata: '#cdata' } })
   .ele("root").ele({ "#cdata": "value" });
 ```
 
@@ -97,12 +97,12 @@ const xmlbuilder = require("xmlbuilder");
 const root = builder.create("root").ele({ "#comment": "value" });
 
 // equivalent code in xmlbuilder2
-const { document } = require("xmlbuilder2");
+const { create } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "!": "value" });
 // or alternatively override the converter string
 // note that we also override the text converter
 // since it also begins with '#'
-const root = document({ convert: { text: '#text', comment: '#comment' } })
+const root = create({ convert: { text: '#text', comment: '#comment' } })
   .ele("root").ele({ "#comment": "value" });
 ```
 
@@ -115,8 +115,8 @@ const xmlbuilder = require("xmlbuilder");
 const xml = builder.create("root").ele("foo").end({ pretty: true });
 
 // equivalent code in xmlbuilder2
-const { document } = require("xmlbuilder2");
-const xml = document().ele("root").ele("foo").end({ prettyPrint: true });
+const { create } = require("xmlbuilder2");
+const xml = create().ele("root").ele("foo").end({ prettyPrint: true });
 ```
 
 #### `importDocument` function is renamed to `import`
@@ -136,19 +136,19 @@ Following features are new in `xmlbuilder2`.
 `xmlbuilder2` can parse documents from an XML document string, JS object or a JSON string. The value to be parsed should be passed to the `document` function.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 // parse an XML document string
 const xmlStr = '<root att="val"><foo><bar>foobar</bar></foo></root>';
-const doc = document(xmlStr);
+const doc = create(xmlStr);
 
 // parse a JS object
 const xmlObj = { root: { '@att': 'val', foo: { bar: 'foobar' } } };
-const doc = document(xmlObj);
+const doc = create(xmlObj);
 
 // parse a JSON string
 const jsonStr = `{ "root": { "@att": "val", "foo": { "bar": "foobar" } } }`;
-const doc = document(jsonStr);
+const doc = create(jsonStr);
 ```
 
 #### XML document serializer
@@ -156,10 +156,10 @@ const doc = document(jsonStr);
 Similarly, `xmlbuilder2` can serialize documents into an XML document string, JS object or a JSON string with the `end` function.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
 // create the XML document
-const doc = document().ele("root", { att: "val" }).ele("foo").ele("bar").txt("foobar");
+const doc = create().ele("root", { att: "val" }).ele("foo").ele("bar").txt("foobar");
 
 // serialize as an XML document string
 doc.end({format: "xml" }); // '<root att="val"><foo><bar>foobar</bar></foo></root>'
@@ -199,9 +199,9 @@ const frag = fragment(jsonStr);
 XML namespaces are fully supported in `xmlbuilder2`. `ele` and `att` functions accepts an optional argument for specifying an XML namespace.
 
 ```js
-const { document } = require('xmlbuilder2');
+const { create } = require('xmlbuilder2');
 
-const root = document().ele("http://example.com/ns1", 'root');
+const root = create().ele("http://example.com/ns1", 'root');
 ```
 
 ### Comparison with `xmlbuilder`
