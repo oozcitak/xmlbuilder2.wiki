@@ -11,7 +11,7 @@
   * [Upgrading from xmlbuilder](https://github.com/oozcitak/xmlbuilder2/wiki/Upgrading-from-xmlbuilder)
 
 **API**
-  * [document](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#document)
+  * [create](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#create)
   * [fragment](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#fragment)
   * [convert](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#convert)
   * [builder](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#builder)
