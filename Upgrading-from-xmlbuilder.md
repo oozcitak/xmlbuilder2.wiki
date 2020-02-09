@@ -4,7 +4,7 @@ Please note the following changes if you are upgrading from [xmlbuilder](https:/
 
 #### XML 1.1 is not supported
 
-`xmlbuilder2` implements [XML 1.0 (Fifth Edition)](http://www.w3.org/TR/2008/REC-xml-20081126/) and [Namespaces in XML 1.0 (Third Edition)](http://www.w3.org/TR/2009/REC-xml-names-20091208/) but it does not support XML 1.1. The rationale is that `xmlbuilder2` also works on the browser and XML 1.1 has no major browser support.
+`xmlbuilder2` implements [XML 1.0 (Fifth Edition)](http://www.w3.org/TR/2008/REC-xml-20081126/) and [Namespaces in XML 1.0 (Third Edition)](http://www.w3.org/TR/2009/REC-xml-names-20091208/) but it does not support XML 1.1.
 
 #### `xmlbuilder2` is a wrapper instead of a mixin
 
