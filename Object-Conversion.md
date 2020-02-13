@@ -107,7 +107,7 @@ becomes:
 ```xml
 <monologue>Talk to me Goose!</monologue>
 ````
-**Note:** Since JS objects cannot contain duplicate keys, multiple text nodes can be created by adding some unique text after each object key or grouping node contents in an array.
+_Note:_ Since JS objects cannot contain duplicate keys, multiple text nodes can be created by adding some unique text after each object key or grouping node contents in an array.
 ```js
 obj1 = { monologue: {
   '#1': 'Talk to me Goose!',
@@ -125,7 +125,7 @@ both become:
 ```xml
 <monologue>Talk to me Goose!Talk to me...</monologue>
 ````
-**Note:** `"#"` also allows mixed content. Example:
+_Note:_ `"#"` also allows mixed content. Example:
 ```js
 obj1 = { monologue: {
   '#1': 'Talk to me Goose!',
