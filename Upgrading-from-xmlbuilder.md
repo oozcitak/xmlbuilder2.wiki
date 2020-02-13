@@ -123,6 +123,10 @@ const xml = create().ele("root").ele("foo").end({ prettyPrint: true });
 
 The `xmlbuilder` function `importDocument` is renamed to `import` in `xmlbuilder2`.
 
+#### Internal DTDs are not supported`
+
+It is not possible create an internal DTD with `xmlbuilder2`. When an XML document containing an internal DTD is parsed, the internal subset will be silently ignored.
+
 ### New Features
 
 Following features are new in `xmlbuilder2`.
