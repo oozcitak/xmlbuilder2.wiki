@@ -26,3 +26,26 @@ const node = select("//*[local-name(.)='title' and namespace-uri(.)='myns']", do
     
 console.log(node[0].namespaceURI); // "myns"
 ```
+
+### libxmljs
+
+Validating against an XSD by using the [`libxmljs`](https://github.com/libxmljs/libxmljs) module:
+
+```js
+const { create } = require('xmlbuilder2');
+const { parseXml } = require('libxmljs');
+
+// create our schema
+const xsdDoc = create()
+  .ele('xs:schema', { 'xmlns:xs': 'http://www.w3.org/2001/XMLSchema' })
+    .ele('xs:element', { name: 'book' })
+  .doc();
+// and our document
+const xmlDoc = create().ele('book').doc();
+
+// parse and validate with libxml
+const xsd = parseXml(xsdDoc.end());
+const xml = parseXml(xmlDoc.end());
+  
+const result = xml.validate(xsd); // true
+```
