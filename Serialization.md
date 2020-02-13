@@ -1,4 +1,6 @@
-`xmlbuilder2` can serialize an XML document into a number of different formats by using the `end` function. Examples on this page work on the XML document representation below stored in the variable `doc`:
+`xmlbuilder2` can serialize an XML document into a number of different formats by using the [`end`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end),
+[`toObject`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toObject) and
+[`toString`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toString) functions. Examples on this page work on the XML document representation below stored in the variable `doc`:
 
 ```js
 const { create } = require('xmlbuilder2');
@@ -19,14 +21,10 @@ const xmlString = `
 
 const doc = create(xmlString);
 ```
-XML documents are serialized by using the [`end`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end),
-[`toObject`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toObject) and
-[`toString`](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toString) functions into
-different formats as explained below.
 
 ### JS Objects
 
-The above document representation stored in the variable `doc` can be serialized into a JS object by calling the `end` function with the `format` argument set to `"object"`:
+Above document representation stored in the variable `doc` can be serialized into a JS object by calling the `end` function with the `format` argument set to `"object"`:
 ```js
 const obj = doc.end({ format: "object" });
 ```
