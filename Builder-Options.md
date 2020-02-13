@@ -2,8 +2,8 @@ This page documents the various options that can be used to customize the behavi
 
 ### Settings related to XML declaration
 
-* `version` - A version number string: `1.0` or `1.1`. This also changes character validation. Defaults to `1.0` if omitted.
-* `encoding` - Encoding declaration, e.g. `UTF-8`. No encoding declaration will be produced if omitted.
+* `version` - A version number string. This also changes character validation. Defaults to `"1.0"` if omitted.
+* `encoding` - Encoding declaration, e.g. `"UTF-8"`. No encoding declaration will be produced if omitted.
 * `standalone` - standalone document declaration: `true` or `false`. No standalone document declaration will be produced if omitted.
 
 **Note:** XML declaration can be specified later with the `dec` function.
