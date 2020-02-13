@@ -123,9 +123,9 @@ const xml = create().ele("root").ele("foo").end({ prettyPrint: true });
 
 The `xmlbuilder` function `importDocument` is renamed to `import` in `xmlbuilder2`.
 
-#### Custom writer functions are removed
+#### Custom serializer functions are removed
 
-`xmlbuilder2` does not allow customizing the output of its string serializer. Please open an issue if you require this feature.
+`xmlbuilder2` does not allow customizing the output of its serializers. Please open an issue if you require this feature.
 
 #### Internal DTDs are not supported
 
