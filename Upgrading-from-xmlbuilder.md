@@ -234,6 +234,10 @@ const { create } = require('xmlbuilder2');
 const root = create().ele("http://example.com/ns1", 'root');
 ```
 
+#### Collection functions
+
+`xmlbuilder2` introduces the collection functions `each`, `map`, `reduce`, `find`, `filter`, `every`, `some` and `toArray`. These functions can work on immediate child nodes or descendant nodes.
+
 ### Comparison with `xmlbuilder`
 
 Following table compares `xmlbuilder2` with its predecessor.
