@@ -6,7 +6,7 @@ This page documents the various options that can be used to customize the behavi
 * `encoding` - Encoding declaration, e.g. `"UTF-8"`. No encoding declaration will be produced if omitted.
 * `standalone` - standalone document declaration: `true` or `false`. No standalone document declaration will be produced if omitted.
 
-**Note:** XML declaration can be specified later with the `dec` function.
+_Note:_ XML declaration can be specified later with the `dec` function.
 
 ### Settings related to value conversions
 
