@@ -205,7 +205,8 @@ const frag = fragment(jsonStr);
 ```js
 const { convert } = require('xmlbuilder2');
 
-const obj = convert('<root att="val"><foo><bar>foobar</bar></foo></root>', { format: 'object' });
+const xmlStr = '<root att="val"><foo><bar>foobar</bar></foo></root>';
+const obj = convert(xmlStr, { format: 'object' });
 console.log(obj);
 ```
 ```js
