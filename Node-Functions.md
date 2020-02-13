@@ -776,6 +776,10 @@ ___
 
 Returns the first child node satisfying the given predicate, or `undefined` if there are no child nodes that satisfy the predicate.
 
+_Note:_ `find` returns as soon as a node satisfies the predicate, without necessarily visiting all child nodes
+ 
+where `toString` and `toObject` functions convert only the node they are called with.
+
 <details>
 <summary><code><strong>find</strong>(<code>predicate</code>: (node: XMLBuilder, index: number) => boolean, <code>self</code>?: boolean, <code>recursive</code>?: boolean, <code>thisArg</code>?: any)</code></summary>
 <br/>
@@ -858,6 +862,8 @@ ___
 
 Returns `true` if any of the child nodes pass the given predicate test.
 
+_Note:_ `some` returns as soon as a node satisfies the predicate, without necessarily visiting all child nodes
+
 <details>
 <summary><code><strong>some</strong>(<code>predicate</code>: (node: XMLBuilder, index: number) => boolean, <code>self</code>?: boolean, <code>recursive</code>?: boolean, <code>thisArg</code>?: any)</code></summary>
 <br/>
@@ -911,7 +917,7 @@ object. See
 [serialization settings](https://github.com/oozcitak/xmlbuilder2/wiki/Serialization#serialization-settings)
 page for the settings object used by these functions.
 
-**Note:** `end` function converts the **entire** XML document, 
+_Note:_ `end` function converts the **entire** XML document, 
 where `toString` and `toObject` functions convert only the node they are called with.
 
 ###  end
