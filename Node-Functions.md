@@ -407,6 +407,32 @@ console.log(root.end({ prettyPrint: true }));
 
 </details>
 
+<details>
+<summary><code><strong>ins</strong>(<code>arr</code>: string[])</code></summary>
+<br/>
+
+Creates new processing instructions from the given string array, appends them to the list of child nodes
+and returns the parent element node.
+
+* `arr` - a string array containing space concatenated processing instruction targets and values
+
+```js
+const { create } = require('xmlbuilder2');
+
+const root = create().ele("root")
+  .ins(['bar version="13.0"', 'bar public=true']);
+console.log(root.end({ prettyPrint: true }));
+```
+```xml
+<?xml version="1.0"?>
+<root>
+  <?bar version="13.0"?>
+  <?bar public=true?>
+</root>
+```
+
+</details>
+
 ___
 
 ###  remove
