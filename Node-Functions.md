@@ -147,8 +147,8 @@ Creates or updates the XML declaration and returns the current node.
 <br/>
 
 * `options` - declaration options
-  * `version` - a version number string: "1.0" or "1.1". This also changes character validation. Defaults to 1.0 if omitted.
-  * `encoding` - Encoding declaration, e.g. `UTF-8`. No encoding declaration will be produced if omitted.
+  * `version` - a version number string. Defaults to `"1.0"` if omitted.
+  * `encoding` - Encoding declaration, e.g. `"UTF-8"`. No encoding declaration will be produced if omitted.
   * `standalone` - standalone document declaration: `true` or `false`. No standalone document declaration will be produced if omitted.
 
 ```js
