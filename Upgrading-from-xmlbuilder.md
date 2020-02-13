@@ -129,7 +129,7 @@ The `xmlbuilder` function `importDocument` is renamed to `import` in `xmlbuilder
 
 #### Internal DTDs are not supported
 
-It is not possible create an internal DTD with `xmlbuilder2`. Alos, when an XML document containing an internal DTD is parsed, the internal subset will be silently ignored.
+It is not possible create an internal DTD with `xmlbuilder2`. Also, when an XML document containing an internal DTD is parsed, the internal subset will be silently ignored.
 
 ### New Features
 
