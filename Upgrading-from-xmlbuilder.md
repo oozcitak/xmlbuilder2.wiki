@@ -137,7 +137,7 @@ Following features are new in `xmlbuilder2`.
 
 #### XML document parser
 
-`xmlbuilder2` can parse documents from an XML document string, JS object or a JSON string. The value to be parsed should be passed to the `document` function.
+`xmlbuilder2` can parse documents from an XML document string, JS object or a JSON string. The value to be parsed should be passed to the `document` or `fragment` functions.
 
 ```js
 const { create } = require('xmlbuilder2');
@@ -196,6 +196,27 @@ const frag = fragment(xmlObj);
 // parse a JSON string
 const jsonStr = `{ "node": [ {}, { "@att": "val"} ] }`;
 const frag = fragment(jsonStr);
+```
+
+#### One step conversion
+
+`xmlbuilder2` can convert an XML document between different formats with the `convert` function.
+
+```js
+const { convert } = require('xmlbuilder2');
+
+const obj = convert('<root att="val"><foo><bar>foobar</bar></foo></root>', { format: 'object' });
+console.log(obj);
+```
+```js
+{
+  root: {
+    '@att': 'val',
+    foo: {
+      bar: 'foobar'
+    }
+  }
+};
 ```
 
 #### Support for XML namespaces
