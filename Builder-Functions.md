@@ -18,11 +18,11 @@ Creates a new XML document by parsing the `contents` argument with the given `op
 ```js
 const { create } = require('xmlbuilder2');
 
-const doc = create({ version: "1.1" }, '<ሥር><ኤለመንት/></ሥር>');
+const doc = create({ encoding: "UTF-8" }, '<ሥር><ኤለመንት/></ሥር>');
 console.log(doc.end({ prettyPrint: true }));
 ```
 ```xml
-<?xml version="1.1"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ሥር>
   <ኤለመንት/>
 </ሥር>
@@ -41,11 +41,11 @@ Creates an empty XML document with the given `options` and returns the document 
 ```js
 const { create } = require('xmlbuilder2');
 
-const doc = create({ version: "1.1" });
+const doc = create({ encoding: "UTF-8" });
 console.log(doc.end({ prettyPrint: true }));
 ```
 ```xml
-<?xml version="1.1"?>
+<?xml version="1.0" encoding="UTF-8"?>
 ```
 
 </details>
@@ -110,7 +110,7 @@ Creates a new document fragment by parsing the `contents` argument with the give
 ```js
 const { fragment } = require('xmlbuilder2');
 
-const frag = fragment({ version: "1.1" }, '<ሥር><ኤለመንት/></ሥር>');
+const frag = fragment({ encoding: "UTF-8" }, '<ሥር><ኤለመንት/></ሥር>');
 console.log(frag.end({ prettyPrint: true }));
 ```
 ```xml
@@ -132,7 +132,7 @@ Creates an empty document fragment with the given `options` and returns the docu
 ```js
 const { fragment } = require('xmlbuilder2');
 
-const frag = fragment({ version: "1.1" });
+const frag = fragment({ encoding: "UTF-8" });
 frag.ele('ኤለመንት');
 console.log(frag.end({ prettyPrint: true }));
 ```
@@ -206,7 +206,7 @@ Converts an XML document by parsing the `contents` argument with the given
 ```js
 const { convert } = require('xmlbuilder2');
 
-const obj = convert({ version: "1.1" }, '<root><node/></root>', { format: "object" });
+const obj = convert({ encoding: "UTF-8" }, '<root><node/></root>', { format: "object" });
 console.log(obj);
 ```
 ```js
@@ -255,11 +255,11 @@ The default output format is `"xml"` which returns an XML document string.
 ```js
 const { convert } = require('xmlbuilder2');
 
-const xml = convert({ version: "1.1" }, { root: { node: { } });
+const xml = convert({ encoding: "UTF-8" }, { root: { node: { } });
 console.log(xml);
 ```
 ```xml
-<?xml version="1.1"?><root><node/></root>
+<?xml version="1.0" encoding="UTF-8"?><root><node/></root>
 ```
 
 </details>
