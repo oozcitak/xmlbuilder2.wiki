@@ -40,7 +40,7 @@ which would result in the following:
 <root xmlns="http://example.com/ns1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://example.com/n1 schema.xsd">
- <foo>bar</foo>
+ <foo xmlns="">bar</foo>
 </root>
 ```
 ### Element with Namespace
@@ -63,7 +63,7 @@ console.log(xmlString);
 which would result in the following:
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <script type="text/ecmascript" xlink:href="foo.js"/>
+  <script xmlns="" type="text/ecmascript" xlink:href="foo.js"/>
 </svg>
 ```
 ### Attribute with Namespace
