@@ -6,9 +6,9 @@ Please note the following changes if you are upgrading from [xmlbuilder](https:/
 
 `xmlbuilder2` implements [XML 1.0 (Fifth Edition)](http://www.w3.org/TR/2008/REC-xml-20081126/) and [Namespaces in XML 1.0 (Third Edition)](http://www.w3.org/TR/2009/REC-xml-names-20091208/) but it does not support XML 1.1.
 
-#### `xmlbuilder2` is a wrapper instead of a mixin
+#### `xmlbuilder2` is a wrapper
 
-`xmlbuilder2` is a wrapper over a DOM node, while `xmlbuilder` is a mixin which extends the node prototype. The difference should only matter if builder objects are used in other libraries. In `xmlbuilder` builder objects can be passed directly to a DOM library as node objects. In `xmlbuilder2` the underlying DOM node can be accessed using the `node` property.
+`xmlbuilder2` is a wrapper over a DOM node, while `xmlbuilder` extends the node prototype. The difference should only matter if builder objects are used in other libraries. In `xmlbuilder` builder objects can be passed directly to a DOM library as node objects. In `xmlbuilder2` the underlying DOM node can be accessed using the `node` property.
 
 ```js
 const { select } = require('xpath');
