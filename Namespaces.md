@@ -1,4 +1,4 @@
-Following examples are adopted from [Martin Honnen's blog](https://blogs.msmvps.com/martin-honnen/2009/04/13/creating-xml-with-namespaces-with-javascript-and-the-w3c-dom/).
+Following examples are adopted from [Martin Honnen's blog](https://blogs.msmvps.com/martin-honnen/2009/04/13/creating-xml-with-namespaces-with-javascript-and-the-w3c-dom/). Also see [namespaces](https://github.com/oozcitak/xmlbuilder2/wiki/Object-Conversion#namespaces) in JS object conversion wiki page.
 
 ### Default Namespace
 
