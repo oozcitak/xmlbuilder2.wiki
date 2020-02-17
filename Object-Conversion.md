@@ -178,3 +178,17 @@ becomes:
 <!--Fictional; MiGs use odd numbers for fighters.-->
 <aircraft>MiG-28</aircraft>
 ```
+
+### Namespaces
+
+When converting JS objects, element and attribute namespaces can be specified as follows:
+```js
+obj = {
+  'root@http://example.com/ns1': 'foo'
+}
+```
+becomes:
+```xml
+<root xmlns="http://example.com/ns1">foo</root>
+```
+
