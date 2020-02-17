@@ -9,7 +9,7 @@ const { create } = require('xmlbuilder2');
 const ns1 = 'http://example.com/ns1';
 const doc = create()
   .ele(ns1, 'root')
-    .ele('foo').txt('bar').doc();
+    .ele(ns1, 'foo').txt('bar').doc();
 
 const xmlString = doc.end({ headless: true });
 console.log(xmlString);
@@ -27,10 +27,9 @@ const { create } = require('xmlbuilder2');
 const ns1 = 'http://example.com/ns1'
 const xsi = 'http://www.w3.org/2001/XMLSchema-instance'
 
-const doc = create().ele(ns1, 'root', {
-  "xmlns:xsi": xsi,
-  "xsi:schemaLocation": "http://example.com/n1 schema.xsd" })
-  .ele('foo').txt('bar').doc()
+const doc = create().ele(ns1, 'root')
+  .att(xsi, 'xsi:schemaLocation', 'http://example.com/n1 schema.xsd')
+  .ele(ns1, 'foo').txt('bar').doc()
 
 const xmlString = doc.end({ headless: true, prettyPrint: true });
 console.log(xmlString);
@@ -52,9 +51,11 @@ const { create } = require('xmlbuilder2');
 const svgNs = 'http://www.w3.org/2000/svg'
 const xlinkNs = 'http://www.w3.org/1999/xlink'
 
-const doc = create()
-  .ele(svgNs, 'svg', { "xmlns:xlink": xlinkNs })
-  .ele('script', { type: "text/ecmascript", "xlink:href": "foo.js" })
+const doc = create().ele(svgNs, 'svg')
+  .att('http://www.w3.org/2000/xmlns/', 'xmlns:xlink', xlinkNs)
+  .ele(svgNs, 'script')
+    .att('type', 'text/ecmascript')
+    .att(xlinkNs, 'xlink:href', 'foo.js')
   .doc()
 
 const xmlString = doc.end({ headless: true, prettyPrint: true });
