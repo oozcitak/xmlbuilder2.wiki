@@ -84,3 +84,30 @@ which would result in the following:
 ```xml
 <root xmlns:ns1="http://example.com/ns1" ns1:att="val"/>
 ```
+
+### Namespace Defaults
+
+`xmlbuilder2` can automatically insert namespace defaults for all element and attributes. This is especially useful for MathML and SVG documents. For example, to create the yin and yang svg:
+```js
+const { create } = require('xmlbuilder2');
+
+const svgDoc = create({ defaultNamespace: { ele: "http://www.w3.org/2000/svg", att: null } });
+// all svg elements below will be created in the "http://www.w3.org/2000/svg" namespace
+// all attributes will be created with the null namespace
+svgDoc.ele("svg").att("viewBox", "0 0 100 100")
+  .ele("circle").att({ cx: 50, cy: 50, r: 48, fill: "none", stroke: "#000" }).up()
+  .ele("path").att("d", "M50,2a48,48 0 1 1 0,96a24 24 0 1 1 0-48a24 24 0 1 0 0-48").up()
+  .ele("circle").att({ cx: 50, cy: 26, r: 6 }).up()
+  .ele("circle").att({ cx: 50, cy: 74, r: 6, fill: "#FFF" }).up();
+console.log(svgDoc.end({ prettyPrint: true }));
+```
+which would result in the following:
+```xml
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#000"/>
+  <path d="M50,2a48,48 0 1 1 0,96a24 24 0 1 1 0-48a24 24 0 1 0 0-48"/>
+  <circle cx="50" cy="26" r="6"/>
+  <circle cx="50" cy="74" r="6" fill="#FFF"/>
+</svg>
+```
