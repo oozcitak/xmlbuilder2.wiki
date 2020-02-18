@@ -11,7 +11,7 @@ Please note the following changes if you are upgrading from [xmlbuilder](https:/
 `xmlbuilder2` is a wrapper over a DOM node, while `xmlbuilder` extends the node prototype. The difference should only matter if builder objects are used in other libraries. In `xmlbuilder` builder objects can be passed directly to a DOM library as node objects. In `xmlbuilder2` the underlying DOM node can be accessed using the `node` property.
 
 ```js
-const { select } = require('xpath');
+const { select } = require("xpath");
 
 const { xmlbuilder } = require("xmlbuilder");
 const root = builder.create("root");
@@ -83,8 +83,8 @@ const { create } = require("xmlbuilder2");
 const root = create().ele("root").ele({ "$": "value" });
 // or alternatively override the converter string
 // note that we also override the text converter
-// since it also begins with '#'
-const root = create({ convert: { text: '#text', cdata: '#cdata' } })
+// since it also begins with "#"
+const root = create({ convert: { text: "#text", cdata: "#cdata" } })
   .ele("root").ele({ "#cdata": "value" });
 ```
 
@@ -101,8 +101,8 @@ const { create } = require("xmlbuilder2");
 const root = document().ele("root").ele({ "!": "value" });
 // or alternatively override the converter string
 // note that we also override the text converter
-// since it also begins with '#'
-const root = create({ convert: { text: '#text', comment: '#comment' } })
+// since it also begins with "#"
+const root = create({ convert: { text: "#text", comment: "#comment" } })
   .ele("root").ele({ "#comment": "value" });
 ```
 
@@ -231,7 +231,7 @@ XML namespaces are fully supported in `xmlbuilder2`. `ele` and `att` functions a
 ```js
 const { create } = require('xmlbuilder2');
 
-const root = create().ele("http://example.com/ns1", 'root');
+const root = create().ele('http://example.com/ns1', 'root');
 ```
 
 #### Collection functions
@@ -245,7 +245,7 @@ Following table compares `xmlbuilder2` with its predecessor.
 Feature | `xmlbuilder` | `xmlbuilder2` | Notes
 ----|----|----|----
 XML 1.1 | :heavy_plus_sign: | :x: | 
-DOM compatibility | :heavy_plus_sign: | :heavy_check_mark: | `xmlbuilder` implements a small subset of the DOM specification where `xmlbuilder2` is built on a full DOM implementation.
+DOM compatibility | :heavy_plus_sign: | :heavy_check_mark: | `xmlbuilder` implements a subset of the DOM specification where `xmlbuilder2` is built on a full DOM implementation.
 XML namespaces | :x: | :heavy_check_mark: | 
 Document fragment nodes | :x: | :heavy_check_mark: | 
 Parsing JS objects | :heavy_check_mark: | :heavy_check_mark: | 
