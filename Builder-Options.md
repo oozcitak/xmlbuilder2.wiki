@@ -2,8 +2,8 @@ This page documents the various options that can be used to customize the behavi
 
 ### Settings related to XML declaration
 
-* `version` - A version number string. This also changes character validation. Defaults to `"1.0"` if omitted.
-* `encoding` - Encoding declaration, e.g. `"UTF-8"`. No encoding declaration will be produced if omitted.
+* `version` - a version number string. Defaults to `"1.0"` if omitted.
+* `encoding` - encoding declaration, e.g. `"UTF-8"`. No encoding declaration will be produced if omitted.
 * `standalone` - standalone document declaration: `true` or `false`. No standalone document declaration will be produced if omitted.
 
 _Note:_ XML declaration can be specified later with the `dec` function.
@@ -20,3 +20,7 @@ _Note:_ XML declaration can be specified later with the `dec` function.
   * `text` - When prepended to a JS object key, converts its value to a text node. Defaults to `"#"`.
   * `cdata` - When prepended to a JS object key, converts its value to a CDATA section node. Defaults to `"$"`.
   * `comment` - When prepended to a JS object key, converts its value to a comment node. Defaults to `"!"`.
+
+* `defaultNamespace` - contains default namespaces to apply to all elements and attributes
+  * `ele` - default namespace for element nodes
+  * `att` - default namespace for attributes
