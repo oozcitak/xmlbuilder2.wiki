@@ -14,13 +14,12 @@ _Note:_ XML declaration can be specified later with the `dec` function.
 * `keepNullAttributes` - whether attributes with null values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores attributes with `null` values. When set to `true`, `null` will be treated as an empty string.
 * `ignoreConverters` - whether converter strings will be ignored when converting JS objects: `true` or `false`. Defaults to `false`.
 * `convert` - an object defining converter strings. Default converter strings are described below.
-
   * `att` -  When prepended to a JS object key, converts its key-value pair to an attribute. Defaults to `"@"`.
   * `ins` - When prepended to a JS object key, converts its value to a processing instruction node. Defaults to `"?"`.
   * `text` - When prepended to a JS object key, converts its value to a text node. Defaults to `"#"`.
   * `cdata` - When prepended to a JS object key, converts its value to a CDATA section node. Defaults to `"$"`.
   * `comment` - When prepended to a JS object key, converts its value to a comment node. Defaults to `"!"`.
-
 * `defaultNamespace` - contains default namespaces to apply to all elements and attributes
   * `ele` - default namespace for element nodes
   * `att` - default namespace for attributes
+* `namespaceAlias` - contains namespace aliases where object keys are namespace aliases and object values are namespaces
