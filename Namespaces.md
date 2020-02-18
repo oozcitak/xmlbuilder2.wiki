@@ -111,3 +111,37 @@ which would result in the following:
   <circle cx="50" cy="74" r="6" fill="#FFF"/>
 </svg>
 ```
+
+### Namespace Aliases
+
+Namespace aliases can be used instead of actual namespaces by prepending them with the `"@"` character. The following well-known namespaces are built-in and can be used without being declared:
+```
+html: "http://www.w3.org/1999/xhtml"
+xml: "http://www.w3.org/XML/1998/namespace"
+xmlns: "http://www.w3.org/2000/xmlns/"
+mathml: "http://www.w3.org/1998/Math/MathML"
+svg: "http://www.w3.org/2000/svg"
+xlink: "http://www.w3.org/1999/xlink"
+```
+For example:
+```js
+const { create } = require('xmlbuilder2');
+
+const ele = create().ele('@xml', 'root').att('@xml', 'att', 'val');
+console.log(ele.toString()); // '<xml:root xml:att="val"/>'
+```
+Custom aliases can be declared while calling the `create` function:
+```js
+const { create } = require('xmlbuilder2');
+
+const ele = create({ namespaceAlias: { ns: "ns1" } }).ele('@ns', 'p:root').att('@ns', 'p:att', 'val')
+console.log(ele.toString()); // '<p:root xmlns:p="ns1" p:att="val"/>'
+```
+
+Namespace aliases can also be used while converting JS objects. In that case, element name and alias should be separated by `"@@"`:
+```js
+const { create } = require('xmlbuilder2');
+
+const ele = create().ele({ 'root@@xml': { '@att@@xml': 'val' }})
+console.log(ele.toString()); // '<xml:root xml:att="val"/>'
+```
