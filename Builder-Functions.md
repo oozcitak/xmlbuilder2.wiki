@@ -1,6 +1,6 @@
 There are six functions exported by `xmlbuilder2` which are typically imported with:
 ```js
-const { create, fragment, convert, builder, documentStream, fragmentStream } = require('xmlbuilder2');
+const { create, fragment, convert, builder, createCB, fragmentCB } = require('xmlbuilder2');
 ```
 
 ### create
@@ -348,29 +348,29 @@ console.log(xml);
 
 ___
 
-### documentStream
-The `documentStream` function serializes DOM nodes in chunks with the provided callbacks.
+### createCB
+The `createCB` function serializes and XML document in chunks with the provided callback functions.
 
 <details>
-<summary><code><strong>documentStream</strong>(<code>options</code>: object)</code></summary>
+<summary><code><strong>createCB</strong>(<code>options</code>: object)</code></summary>
 <br/>
 
 * `options` - builder options and callback functions
 
 ```js
-const { documentStream } = require('xmlbuilder2');
+const { createCB } = require('xmlbuilder2');
 const { promises } = require('fs)';
 
 const filename = 'path/to/output/file';
 const outFile = await promises.open(filename, 'w');
 
-const xmlStream = documentStream({ 
+const xmlBuilder = createCB({ 
   data: async (chunk) => await outFile.write(chunk),
   end: async () => await outFile.close(),
   prettyPrint: true
 });
 
-xmlStream.ele("root")
+xmlBuilder.ele("root")
   .ele("foo").up()
   .ele("bar").att("fizz", "buzz").up()
   .end();
@@ -386,29 +386,29 @@ xmlStream.ele("root")
 
 ___
 
-### fragmentStream
-The `fragmentStream` function serializes DOM nodes in chunks with the provided callbacks. This function should be used to serialize a document fragment instead of a document.
+### fragmentCB
+The `fragmentCB` function serializes an XML document fragment in chunks with the provided callback functions.
 
 <details>
-<summary><code><strong>fragmentStream</strong>(<code>options</code>: object)</code></summary>
+<summary><code><strong>fragmentCB</strong>(<code>options</code>: object)</code></summary>
 <br/>
 
 * `options` - builder options and callback functions
 
 ```js
-const { fragmentStream } = require('xmlbuilder2');
+const { fragmentCB } = require('xmlbuilder2');
 const { promises } = require('fs)';
 
 const filename = 'path/to/output/file';
 const outFile = await promises.open(filename, 'w');
 
-const xmlStream = fragmentStream({ 
+const xmlBuilder = fragmentCB({ 
   data: async (chunk) => await outFile.write(chunk),
   end: async () => await outFile.close(),
   prettyPrint: true
 });
 
-xmlStream.ele("foo").up()
+xmlBuilder.ele("foo").up()
   .ele("foo").att("fizz", "buzz").up()
   .ele("foo").up()
   .end();
