@@ -1,4 +1,4 @@
-Following functions exported by `xmlbuilder2` are imported with:
+These functions exported by `xmlbuilder2` are imported with:
 ```js
 const { createCB, fragmentCB } = require('xmlbuilder2');
 ```
