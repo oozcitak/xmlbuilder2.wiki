@@ -349,7 +349,9 @@ console.log(xml);
 ___
 
 ### createCB
-The `createCB` function serializes and XML document in chunks with the provided callback functions.
+The `createCB` function serializes an XML document in chunks with the provided callback functions.
+
+_Note:_ The `createCB` returns a callback document builder (an instance of the class [`XMLBuilderCB`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/callback/XMLBuilderCBImpl.ts)) which is a completely different object from the builder object returned by `create` (an instance of the class [`XMLBuilder`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/builder/XMLBuilderImpl.ts)). Although `XMLBuilderCB` methods use similar method signatures, the objects returned are not XML node wrappers but the same callback document builder object instance whose state is altered with each call. Use this function if need to create an XML document in chunks and you are only interested in the final XML document string. If you need to process intermediate nodes, use the `create` function.
 
 <details>
 <summary><code><strong>createCB</strong>(<code>options</code>: object)</code></summary>
