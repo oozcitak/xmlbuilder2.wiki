@@ -1,6 +1,6 @@
-There are six functions exported by `xmlbuilder2` which are typically imported with:
+Following functions exported by `xmlbuilder2` are typically imported with:
 ```js
-const { create, fragment, convert, builder, createCB, fragmentCB } = require('xmlbuilder2');
+const { create, fragment, convert, builder } = require('xmlbuilder2');
 ```
 
 ### create
@@ -342,83 +342,6 @@ console.log(xml);
 <node>
   <child/>
 </node>
-```
-
-</details>
-
-___
-
-### createCB
-The `createCB` function serializes an XML document in chunks with the provided callback functions.
-
-_Note:_ The `createCB` returns a callback document builder (an instance of the class [`XMLBuilderCB`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/callback/XMLBuilderCBImpl.ts)) which is a completely different object from the builder object returned by `create` (an instance of the class [`XMLBuilder`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/builder/XMLBuilderImpl.ts)). Although `XMLBuilderCB` methods use similar method signatures, the objects returned are not XML node wrappers but the same callback document builder object instance whose state is altered with each call. Use this function if need to create an XML document in chunks and you are only interested in the final XML document string. If you need to process intermediate nodes, use the `create` function.
-
-<details>
-<summary><code><strong>createCB</strong>(<code>options</code>: object)</code></summary>
-<br/>
-
-* `options` - builder options and callback functions
-
-```js
-const { createCB } = require('xmlbuilder2');
-const { promises } = require('fs)';
-
-const filename = 'path/to/output/file';
-const outFile = await promises.open(filename, 'w');
-
-const xmlBuilder = createCB({ 
-  data: async (chunk) => await outFile.write(chunk),
-  end: async () => await outFile.close(),
-  prettyPrint: true
-});
-
-xmlBuilder.ele("root")
-  .ele("foo").up()
-  .ele("bar").att("fizz", "buzz").up()
-  .end();
-```
-```xml
-<root>
-  <foo/>
-  <bar fizz="buzz"/>
-</root>
-```
-
-</details>
-
-___
-
-### fragmentCB
-The `fragmentCB` function serializes an XML document fragment in chunks with the provided callback functions.
-
-<details>
-<summary><code><strong>fragmentCB</strong>(<code>options</code>: object)</code></summary>
-<br/>
-
-* `options` - builder options and callback functions
-
-```js
-const { fragmentCB } = require('xmlbuilder2');
-const { promises } = require('fs)';
-
-const filename = 'path/to/output/file';
-const outFile = await promises.open(filename, 'w');
-
-const xmlBuilder = fragmentCB({ 
-  data: async (chunk) => await outFile.write(chunk),
-  end: async () => await outFile.close(),
-  prettyPrint: true
-});
-
-xmlBuilder.ele("foo").up()
-  .ele("foo").att("fizz", "buzz").up()
-  .ele("foo").up()
-  .end();
-```
-```xml
-<foo/>
-<foo fizz="buzz"/>
-<foo/>
 ```
 
 </details>
