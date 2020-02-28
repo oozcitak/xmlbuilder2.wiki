@@ -15,8 +15,6 @@
   * [fragment](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#fragment)
   * [convert](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#convert)
   * [builder](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#builder)
-  * [createCB](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#createCB)
-  * [fragmentCB](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#fragmentCB)
 ___
   * [att](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#att)
   * [com](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#com)
@@ -49,3 +47,7 @@ ___
   * [end](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#end)
   * [toObject](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toObject)
   * [toString](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#toString)
+
+**Callback API**
+  * [createCB](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions-with-Callbacks#createCB)
+  * [fragmentCB](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions-with-Callbacks#fragmentCB)
