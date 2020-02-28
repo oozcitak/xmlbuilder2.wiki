@@ -15,8 +15,8 @@
   * [fragment](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#fragment)
   * [convert](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#convert)
   * [builder](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#builder)
-  * [documentStream](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#documentStream)
-  * [fragmentStream](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#fragmentStream)
+  * [createBC](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#createCB)
+  * [fragmentCB](https://github.com/oozcitak/xmlbuilder2/wiki/Builder-Functions#fragmentCB)
 ___
   * [att](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#att)
   * [com](https://github.com/oozcitak/xmlbuilder2/wiki/Node-Functions#com)
