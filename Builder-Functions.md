@@ -1,6 +1,6 @@
-There are four functions exported by `xmlbuilder2` which are typically imported with:
+There are six functions exported by `xmlbuilder2` which are typically imported with:
 ```js
-const { create, fragment, convert, builder } = require('xmlbuilder2');
+const { create, fragment, convert, builder, documentStream, fragmentStream } = require('xmlbuilder2');
 ```
 
 ### create
@@ -342,6 +342,81 @@ console.log(xml);
 <node>
   <child/>
 </node>
+```
+
+</details>
+
+___
+
+### documentStream
+The `documentStream` function serializes DOM nodes in chunks with the provided callbacks.
+
+<details>
+<summary><code><strong>documentStream</strong>(<code>options</code>: object)</code></summary>
+<br/>
+
+* `options` - builder options and callback functions
+
+```js
+const { documentStream } = require('xmlbuilder2');
+const { promises } = require('fs)';
+
+const filename = 'path/to/output/file';
+const outFile = await promises.open(filename, 'w');
+
+const xmlStream = documentStream({ 
+  data: async (chunk) => await outFile.write(chunk),
+  end: async () => await outFile.close(),
+  prettyPrint: true
+});
+
+xmlStream.ele("root")
+  .ele("foo").up()
+  .ele("bar").att("fizz", "buzz").up()
+  .end();
+```
+```xml
+<root>
+  <foo/>
+  <bar fizz="buzz"/>
+</root>
+```
+
+</details>
+
+___
+
+### fragmentStream
+The `fragmentStream` function serializes DOM nodes in chunks with the provided callbacks. This function should be used to serialize a document fragment instead of a document.
+
+<details>
+<summary><code><strong>fragmentStream</strong>(<code>options</code>: object)</code></summary>
+<br/>
+
+* `options` - builder options and callback functions
+
+```js
+const { fragmentStream } = require('xmlbuilder2');
+const { promises } = require('fs)';
+
+const filename = 'path/to/output/file';
+const outFile = await promises.open(filename, 'w');
+
+const xmlStream = fragmentStream({ 
+  data: async (chunk) => await outFile.write(chunk),
+  end: async () => await outFile.close(),
+  prettyPrint: true
+});
+
+xmlStream.ele("foo").up()
+  .ele("foo").att("fizz", "buzz").up()
+  .ele("foo").up()
+  .end();
+```
+```xml
+<foo/>
+<foo fizz="buzz"/>
+<foo/>
 ```
 
 </details>
