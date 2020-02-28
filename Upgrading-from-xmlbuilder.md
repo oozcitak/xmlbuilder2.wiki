@@ -36,9 +36,9 @@ const { create } = require("xmlbuilder2");
 const root = create().ele("root");
 ```
 
-#### `begin` with callback is removed
+#### `begin` with callback is renamed to `createCB`
 
-`xmlbuilder` can create an XML document in chunks by passing a callback function to its `begin` function. This functionality does not exist in `xmlbuilder2`.
+`xmlbuilder` can create an XML document in chunks by passing a callback function to its `begin` function. This functionality also exists in `xmlbuilder2` with the `createCB` and `fragmentCB` functions.
 
 #### `ele` function does not accept a string argument for a default text node
 
@@ -253,5 +253,5 @@ Parsing XML strings | :x: | :heavy_check_mark: |
 Serializing into JS objects | :x: | :heavy_check_mark: | 
 Serializing into XML strings | :heavy_check_mark: | :heavy_check_mark: | 
 Performance | :heavy_check_mark: | :heavy_check_mark: | `xmlbuilder2` is 40-65% slower for some operations due to various validity checks of its full DOM implementation.
-Creating an XML document in chunks | :heavy_check_mark: | :x: | 
+Creating an XML document in chunks | :heavy_check_mark: | :heavy_check_mark: | 
 Custom serializers | :heavy_check_mark: | :x: | 
