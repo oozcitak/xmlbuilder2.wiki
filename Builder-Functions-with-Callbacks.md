@@ -1,9 +1,9 @@
-These functions exported by `xmlbuilder2` are imported with:
+Following functions exported by `xmlbuilder2` are imported with:
 ```js
 const { createCB, fragmentCB } = require('xmlbuilder2');
 ```
 
-Following functions return a callback document builder object (an instance of the class [`XMLBuilderCB`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/callback/XMLBuilderCBImpl.ts)) which is a completely different object from the builder object returned by `create` (an instance of the class [`XMLBuilder`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/builder/XMLBuilderImpl.ts)). Although `XMLBuilderCB` methods use similar method signatures, the objects returned are not XML node wrappers but the same callback document builder object instance whose state is altered with each call. Use these functions if you need to create an XML document in chunks and you are only interested in the final XML document string. If you need to process intermediate nodes, use the `create` function.
+These functions return a callback document builder object (an instance of the class [`XMLBuilderCB`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/callback/XMLBuilderCBImpl.ts)) which is a completely different object from the builder object returned by `create` (an instance of the class [`XMLBuilder`](https://github.com/oozcitak/xmlbuilder2/blob/master/src/builder/XMLBuilderImpl.ts)). Although `XMLBuilderCB` methods use similar method signatures, the objects returned are not XML node wrappers but the same callback document builder object instance whose state is altered with each call. Use these functions if you need to create an XML document in chunks and you are only interested in the final XML document string. If you need to process intermediate nodes, use the `create` function.
 
 ### createCB
 The `createCB` function serializes an XML document in chunks with the provided callback functions.
