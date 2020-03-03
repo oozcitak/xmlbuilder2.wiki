@@ -10,8 +10,8 @@ _Note:_ XML declaration can be specified later with the `dec` function.
 
 ### Settings related to value conversions
 
-* `keepNullNodes` - whether nodes with `null` values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores nodes with `null` values. When set to `true`, `null` will be treated as an empty string.
-* `keepNullAttributes` - whether attributes with null values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores attributes with `null` values. When set to `true`, `null` will be treated as an empty string.
+* `keepNullNodes` - whether nodes with `null` and `undefined` values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores nodes with `null` and `undefined` values. When set to `true`, `null` will be treated as an empty string.
+* `keepNullAttributes` - whether attributes with `null` and `undefined` values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores attributes with `null` and `undefined` values. When set to `true`, `null` will be treated as an empty string.
 * `ignoreConverters` - whether converter strings will be ignored when converting JS objects: `true` or `false`. Defaults to `false`.
 * `convert` - an object defining converter strings. Default converter strings are described below.
   * `att` -  When prepended to a JS object key, converts its key-value pair to an attribute. Defaults to `"@"`.
